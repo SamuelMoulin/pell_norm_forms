@@ -1,0 +1,9 @@
+Commands:
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror pell_orbits_v2.c -o pell_orbits_v2
+./pell_orbits_v2 1000000000
+
+Results:
+MAT_-1_-1: 6356353 0 0 0
+MAT_-1_1: 2409634 3946062 0 0
+MAT_1_-1: 1347155 5009597 0 0
+MAT_1_1: 1251321 1650187 784168 2668445

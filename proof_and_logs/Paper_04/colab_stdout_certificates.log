@@ -1,0 +1,22 @@
+Commands:
+apt-get update -qq
+apt-get install -y pari-gp zip
+bash Deploy.sh
+
+Results:
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+zip is already the newest version (3.0-12build2).
+pari-gp is already the newest version (2.13.3-1).
+0 upgraded, 0 newly installed, 0 to remove and 99 not upgraded.
+  ***   Warning: new stack size = 12000000000 (11444.092 Mbytes).
+ECPP_k_83.cert
+ECPP_k_139.cert
+ECPP_k_461.cert
+ECPP_k_489.cert
+ECPP_k_555.cert
+ECPP_k_703.cert
+ECPP_k_1151.cert
+ECPP_k_3227.cert
+ECPP_k_3663.cert

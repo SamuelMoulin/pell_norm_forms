@@ -1,0 +1,48 @@
+Compilation:
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror pell_orbits_v3.c -o pell_orbits_v3
+
+RUN1 (18h)
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 0 20000 > run_01.txt
+SEG_WINDOW start=0 end=20000 of 95368
+PATHS even(fast)=326937232 odd(bsgs)=134623929
+
+
+RUN2 (10h)
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 20000 40000 > run_02.txt
+SEG_WINDOW start=20000 end=40000 of 95368
+PATHS even(fast)=307534074 odd(bsgs)=126631477
+
+
+RUN3_1 (15h)
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 40000 50000 > run_03_1.txt
+SEG_WINDOW start=40000 end=50000 of 95368
+PATHS even(fast)=151116919 odd(bsgs)=62224826
+
+RUN3_2 (15h)
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 50000 60000 > run_03_2.txt
+SEG_WINDOW start=50000 end=60000 of 95368
+PATHS even(fast)=149887300 odd(bsgs)=61717040
+
+
+RUN4_1 (14h)
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 60000 70000 > run_04_1.txt
+SEG_WINDOW start=60000 end=70000 of 95368
+PATHS even(fast)=148881780 odd(bsgs)=61305518
+
+RUN5_1
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 70000 80000 > run_05_1.txt
+SEG_WINDOW start=70000 end=80000 of 95368
+PATHS even(fast)=148036194 odd(bsgs)=60950844
+
+RUN5_2
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 80000 90000 > run_05_2.txt
+SEG_WINDOW start=80000 end=90000 of 95368
+PATHS even(fast)=147298359 odd(bsgs)=60649448
+
+RUN5_3
+export OMP_NUM_THREADS=$(nproc) && ./pell_orbits_v3 100000000000 90000 95368 > run_05_3.txt
+SEG_WINDOW start=90000 end=95368 of 95368
+PATHS even(fast)=78788340 odd(bsgs)=32442834
+
+Assemblage:
+python sum_mats.py run_01.txt run_02.txt run_03_1.txt run_03_2.txt run_04_1.txt run_05_1.txt run_05_2.txt run_05_3.txt > matrice_complete.txt
