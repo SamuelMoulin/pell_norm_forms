@@ -9,7 +9,7 @@
 This repository contains the computational sieves, deterministic algebraic audit scripts, Lean 4 formalizations, execution logs, and primality certificates supporting the research program on the Pell norm form sequence
 
 <p align="center">
-  <b><i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 = N<sub>ℚ(√2)/ℚ</sub>(<i>P<sub>k</sub></i> + √2) &emsp; (<i>k</i> ≥ 1, OEIS A395408),</b>
+  <b><i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 = N<sub>ℚ(√2)/ℚ</sub>(<i>P<sub>k</sub></i> + √2) &emsp; (<i>k</i> ≥ 1; prime values catalogued as OEIS A395408),</b>
 </p>
 
 its half-companion dual <i>E<sub>k</sub></i> = <i>H<sub>k</sub></i><sup>2</sup> − 2 (<i>E<sub>k</sub></i> = 2<i>D<sub>k</sub></i> + 1 for odd <i>k</i>), and its universal generalization <i>D<sub>k</sub></i><sup>(<i>d</i>)</sup> = <i>y<sub>k</sub></i><sup>2</sup> − <i>d</i> across all real quadratic fields ℚ(√<i>d</i>).
@@ -24,7 +24,7 @@ We enforce strict epistemic status labels across the entire corpus: **`[P]`** al
 
 | Quantity / Structural Statement | Exact Closed Form / Value | Epistemic Status | Primary Reference |
 | :--- | :--- | :---: | :--- |
-| Certified odd-index primes of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 (<i>k</i> ≤ 10,000) | 15 odd indices up to <i>k</i> = 3663 (2,804 digits) + <i>D</i><sub>2</sub> = 2 | **`[P]`** (APR-CL / ECPP) | Paper 01, Tech Note 01 |
+| Certified prime values of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 (`OEIS A395408`, <i>k</i> ≤ 10,000) | <i>D</i><sub>2</sub> = 2 + 15 odd indices up to <i>k</i> = 3663 (2,804 digits) | **`[P]`** (APR-CL / ECPP) | Paper 01, Tech Note 01 |
 | Cyclotomic obstruction of generator 2 in ⟨2, ε, ξ, φ⟩ | 2 = (ζ<sub>8</sub> + ζ<sub>8</sub><sup>−1</sup>)<sup>2</sup>, 2ε<sup>2</sup> = (ζ<sub>16</sub> + ζ<sub>16</sub><sup>−1</sup>)<sup>4</sup> | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Prop. 5) |
 | Abelian-subfield signature & 2-maximality of <i>W</i><sub>2</sub> = ⟨ε, ξ, φ⟩ | [<i>E<sub>n</sub></i>(<i>W</i><sub>2</sub><sup>1/2<sup><i>n</i></sup></sup>) : <i>E<sub>n</sub></i>] = 2<sup>3<i>n</i></sup> via (8, 4) real signatures | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 5, Thm. 1) |
 | Unconditional 2-adic channel densities & parity coupling | <i>f</i><sub>2</sub><sup>(<i>E</i>)</sup> = 19/28, <i>f</i><sub>2</sub><sup>(<i>O</i>)</sup> = 17/28, <i>J</i><sub>1</sub> = 1/20, <i>f</i><sub>2</sub><sup>(<i>E</i>∩<i>O</i>)</sup> = 21/40 | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 6, Thm. 2, Prop. 8); Paper 02 (v2.0, Thm. 2.3) |
@@ -61,14 +61,18 @@ To guarantee independent verification, executable scripts, deterministic V2/V4 a
 
 ```text
 pell_norm_forms/
-├── .github/workflows/ci.yml              # Automated CI: zero-float C/Python audits + Lean 4 `lake build`
+├── .github/
+│   └── workflows/
+│       └── ci.yml                            # Automated CI: zero-float C/Python audits + Lean 4 `lake build`
+├── .gitattributes                            # Git LFS tracking rules (`*.zip`, `*.csv`)
+├── .gitignore                                # Build, scratch & Lake artifact exclusions
 ├── scripts/
-│   ├── Audit_V2_V4/                      # Special-Prime Prefactors & Zero-Float Audit Suite (Tech Note 02 v4.0 / Paper 02 v2.0)
-│   │   ├── audit_lot4_deterministe.c     # Pure 64/128-bit integer Sylow & witness audit (zero float, up to X = 2.5e7)
-│   │   ├── audit_lot4_symbolique.py      # Exact Z[l] factorization of nu_l, lattice sums, 10^24 fixed-point Euler tails
+│   ├── Audit_V2_V4/                          # Special-Prime Prefactors & Zero-Float Audit Suite (Tech Note 02 v4.0 / Paper 02 v2.0)
+│   │   ├── audit_lot4_deterministe.c         # Pure 64/128-bit integer Sylow & witness audit (zero float, up to X = 2.5e7)
+│   │   ├── audit_lot4_symbolique.py          # Exact Z[l] factorization of nu_l, lattice sums, 10^24 fixed-point Euler tails
 │   │   ├── audit_lot3_galois_disjointness.py # Exact cyclotomic dependencies, (8,4)/(8,8) signatures & witness certificates
-│   │   └── audit_table2_10e11.py         # Closed-form Q[Lambda_7, N_7] predictions & verification for Table 2 (10^11; [H] odd-order parity)
-│   ├── Paper_01/                         # Prime Values Census & Class Numbers
+│   │   └── audit_table2_10e11.py             # Closed-form Q[Lambda_7, N_7] predictions & verification for Table 2 (10^11; [H] odd-order parity)
+│   ├── Paper_01/                             # Prime Values Census & Class Numbers
 │   │   ├── generateur_diviseurs.c
 │   │   ├── crible_nsw.c
 │   │   ├── crible_nsw_omp.c
@@ -76,11 +80,13 @@ pell_norm_forms/
 │   │   ├── Deploy.sh
 │   │   ├── quadclassunit.py
 │   │   └── pell_lemma.c
-│   ├── Paper_02/                         # Orbit Densities & 10^11 Hardware Sieve
-│   │   ├── pell_orbits_v3.c
-│   │   ├── crible_densites_10e9.c
+│   ├── Paper_02/                             # Orbit Densities & 10^11 Hardware Sieve
+│   │   ├── pell_orbits_v3.c                  # Segmented 10^11 joint-state OpenMP sieve
+│   │   ├── pell_orbits_v2.c                  # Reconstructed single-allocation matrix sieve (intended for 10^9 `MAT_` lines)
+│   │   ├── crible_unifie_p1_p7.c             # Reconstructed unified p ≡ ±1 (mod 8) Chebotarev sieve (intended for 10^11 `P_` lines)
+│   │   ├── crible_densites_10e9.c            # Local 10^9 p ≡ 1 (mod 8) Sylow projection sieve
 │   │   ├── sum_mats.py
-│   │   ├── pell_validation.py
+│   │   ├── Pell_validation.py                # Re-indented reconstruction of archived predictor census (`sympy>=1.13`)
 │   │   ├── analyser_grille_immersion.c
 │   │   ├── croiser_kummer.py
 │   │   ├── cartographie_pell.c
@@ -91,69 +97,82 @@ pell_norm_forms/
 │   │   ├── exclusions.py
 │   │   ├── modeles_kummer_chebotarev.py
 │   │   └── pell_lemma.c
-│   ├── Paper_03/                         # Structural Arithmetic & Sophie Germain Finiteness
+│   ├── Paper_03/                             # Structural Arithmetic & Sophie Germain Finiteness
 │   │   ├── certificateur_pocklington.c
 │   │   ├── purity_8192.py
 │   │   ├── modulo.py
 │   │   ├── constantes_asymptotiques.py
 │   │   └── pell_lemma.c
-│   ├── Paper_04/                         # Universal Generalization & Neighbor Theorem
+│   ├── Paper_04/                             # Universal Generalization & Neighbor Splitting
 │   │   ├── crible_fibonacci_lucas.c
-│   │   ├── pell_validation.py
-│   │   ├── analyser_grille_immersion.c
+│   │   ├── Pell_validation.py                # Re-indented reconstruction of archived predictor census (`sympy>=1.13`)
+│   │   ├── analyser_immersion.c
 │   │   ├── croiser_kummer.py
 │   │   ├── dynamique_orbites.py
 │   │   ├── exploration_systemes_couvrants.py
 │   │   └── pell_lemma.c
-│   └── Paper_05/                         # Monograph Capstone Pipeline
+│   └── Paper_05/                             # Monograph Standalone Odd-k NSW Variant
 │       ├── generateur_diviseurs.c
 │       ├── crible_nsw_omp.c
 │       ├── generateur_certificats.gp
 │       └── Deploy.sh
-├── lean/                                 # Formal Machine-Checked Proofs (Lean 4)
-│   ├── PellNormForms.lean
+├── lean/                                     # Formal Machine-Checked Proofs (Lean 4 v4.36.0)
+│   ├── lean-toolchain                        # Lean 4 toolchain pin (`leanprover/lean4:v4.36.0`)
+│   ├── lakefile.toml                         # Lake package & Mathlib v4.36.0 configuration
+│   ├── lake-manifest.json                    # Locked dependency manifest
+│   ├── PellNormForms.lean                    # Root module importing Core + Paper01..Paper05
 │   └── PellNormForms/
 │       ├── Core.lean
-│       ├── Paper1_PellNormForms.lean
-│       ├── Paper2_StructuralArithmetic.lean
-│       ├── Paper3_UniversalGeneralization.lean
-│       ├── Paper4_SpecialPrimesMod24.lean
-│       └── Paper5_NSWReduction.lean
-├── proof_and_logs/                       # Immutable Data, Certificates & Execution Logs (Read-Only)
+│       ├── Paper01_PellNormForms.lean
+│       ├── Paper02_SpecialPrimesMod24.lean
+│       ├── Paper03_StructuralArithmetic.lean
+│       ├── Paper04_UniversalGeneralization.lean
+│       └── Paper05_NSWReduction.lean
+├── proof_and_logs/                           # Immutable Data, Certificates & Execution Logs (Read-Only)
 │   ├── Paper_01/
-│   │   ├── Dk_composites_10k.txt         # Divisor extraction candidates list
-│   │   ├── colab_stdout_k10000.log       # NSW sieve execution log (k <= 10,000)
-│   │   ├── colab_stdout_certificates.log # APR-CL & ECPP certification tracker
-│   │   ├── ECPP_Certificates.zip         # Complete PARI/GP ECPP certificates up to k = 3663 (2,804 digits; Git LFS + Zenodo)
-│   │   └── quadclassunit.log             # Class number growth log for Q(sqrt(D_k))
+│   │   ├── Dk_composites_10k.txt             # Divisor extraction candidates list (`generateur_diviseurs.c`)
+│   │   ├── colab_stdout_k10000.log           # OpenMP NSW sieve execution log (`crible_nsw_omp.c`)
+│   │   ├── colab_stdout_k10000_seq.log       # Sequential NSW sieve baseline log (`crible_nsw.c`)
+│   │   ├── colab_stdout_certificates.log     # APR-CL & ECPP certification tracker (all 16 primes)
+│   │   ├── ECPP_Certificates.zip             # Complete 16-certificate PARI/GP archive (k = 2..3663; Git LFS + Zenodo)
+│   │   ├── quadclassunit.log                 # Class number growth log for Q(sqrt(D_k))
+│   │   └── stdout_pell_lemma.log             # Legendre cross-tabulation sanity check (`pell_lemma.c`)
 │   ├── Paper_02/
-│   │   ├── Details.txt                   # Manifest of 95,368 segments and paths up to 10^11
-│   │   ├── matrice_complete.txt          # Aggregated 10^11 joint-state density matrix (N = 514,742,484)
-│   │   ├── colab_stdout_densities.log    # Chebotarev extraction log
-│   │   ├── colab_stdout_matrix.log       # Channel configuration counts (Types 0–3)
-│   │   ├── cartographie_pell_1M.csv      # Baseline orbital dataset
-│   │   ├── cartographie_pell.csv         # GMP orbital mapping data
-│   │   ├── cartographie_pell_opt.csv     # High-throughput BSGS dataset
-│   │   └── grille_immersion.csv          # Tonelli–Shanks immersion states
+│   │   ├── Details.txt                       # Manifest of 95,368 segments and paths up to 10^11
+│   │   ├── matrice_complete.txt              # Aggregated 10^11 joint-state density matrix (N = 514,742,484)
+│   │   ├── colab_stdout_densities.log        # Archived 10^11 Chebotarev log (`Commands:`/`Results:` + `P_` lines)
+│   │   ├── colab_stdout_matrix.log           # Archived 10^9 channel-count log (`Commands:`/`Results:` + `MAT_` lines)
+│   │   ├── cartographie_pell_1M.csv          # Baseline 10^6 orbital dataset (`moteur_csv.c`)
+│   │   ├── cartographie_pell.csv             # Partial O(p) snapshot (interrupted at p = 14,117,111; 16,998,400 bytes)
+│   │   ├── cartographie_pell_opt.csv         # Complete 10^8 BSGS orbital dataset (`fast_cartographie_pell.c`)
+│   │   └── grille_immersion.csv              # Tonelli–Shanks immersion indices up to 10^8
 │   ├── Paper_03/
-│   │   ├── stdout_pocklington_k3000.log  # Sophie Germain Pocklington N-1 logs
-│   │   ├── cartographie_pell.csv
+│   │   ├── stdout_pocklington_k3000.log      # Sophie Germain Pocklington N-1 logs
+│   │   ├── cartographie_pell.csv             # Partial O(p) snapshot duplicated from Paper_02 (truncated at p = 14,117,111)
 │   │   └── cartographie_pell_opt.csv
 │   ├── Paper_04/
 │   │   ├── grille_immersion.csv
 │   │   └── cartographie_pell_opt.csv
 │   └── Paper_05/
-│       ├── Dk_composites_10k.txt
-│       ├── colab_stdout_k10000.log
-│       ├── colab_stdout_certificates.log
-│       └── ECPP_Certificates.zip
+│       ├── Dk_composites_10k.txt             # Archived copy of Paper_01/Dk_composites_10k.txt (`CANDIDAT_PRP` format)
+│       ├── colab_stdout_k10000.log           # Archived copy of Paper_01/colab_stdout_k10000.log (`k : PRP` format)
+│       ├── colab_stdout_certificates.log     # 9-certificate ECPP log (83 <= k <= 3663, `scripts/Paper_05/Deploy.sh`)
+│       ├── ECPP_Certificates.zip             # 9-certificate ECPP archive (83 <= k <= 3663, `scripts/Paper_05/Deploy.sh`)
+│       └── Dk_ECPP_certificates.zip          # Earlier 7-certificate ECPP archive (83 <= k <= 1151)
 ├── LICENSE
 └── README.md
 ```
 
+### Provenance & Archived Dataset Notes (`v2.0.1`)
+- **Reconstructed legacy scripts:** `scripts/Paper_02/crible_unifie_p1_p7.c` and `scripts/Paper_02/pell_orbits_v2.c` are reconstructed C/OpenMP sources intended to reproduce (not re-run at full `10^11` / `10^9` scale) the `P_` and `MAT_` result lines recorded in `colab_stdout_densities.log` (`10^11`) and `colab_stdout_matrix.log` (`10^9`; both archived logs begin with a `Commands:`/`Results:` header block, and `pell_orbits_v2.c` agrees identically with `pell_orbits_v3.c`, checked up to `10^7`). Likewise, `Pell_validation.py` (`scripts/Paper_02/` and `scripts/Paper_04/`) is a re-indented reconstruction of the unindented `Pell_validation.py` from the initial commit, fixing `TN = len(set(primes) - (A | B))` (`primes` is a `list` whereas `A | B` is a `set`) and adding `argparse` CLI bounds (`--d-max`, `--max-k`, `--max-p`) while preserving the original `sympy` import lines (requires **`sympy>=1.13`** for `kronecker_symbol`), three-predictor logic, and default parameters (`D_MIN = 2`, `D_MAX = 50000`, `MAX_K = 300`, `MAX_P = 100`).
+- **Partial `cartographie_pell.csv` snapshot:** In `proof_and_logs/Paper_02/` (and its duplicate in `proof_and_logs/Paper_03/`), `cartographie_pell.csv` (`16,998,400` bytes = `4,150 × 4,096` bytes) is an interrupted default `10^8` run of the `O(p)` direct-recurrence mapper `cartographie_pell.c`, truncated mid-line at `p = 14,117,111` (`14117111,L`) on a `stdio` block-buffer boundary. Downstream readers (`extract2.py`, `purity_8192.py`, `modulo.py`) filter on `etat ∈ {'OBSTRUCTION', 'LIBRE'}`, which ignores the incomplete trailing row; the complete `10^8` dataset is `cartographie_pell_opt.csv` (`fast_cartographie_pell.c`).
+- **`Paper_05` archived logs vs. standalone NSW scripts:** `proof_and_logs/Paper_05/Dk_composites_10k.txt` and `proof_and_logs/Paper_05/colab_stdout_k10000.log` are archived duplicates of the `Paper_01` outputs (`CANDIDAT_PRP` and `k : PRP` formats). By contrast, `scripts/Paper_05/generateur_diviseurs.c` and `scripts/Paper_05/crible_nsw_omp.c` implement an odd-`k` NSW variant (`2D_k = H_k^2 − 3`, `k ≥ 3`) that writes `k : PREMIER_OU_PRP` / `k : COMPOSITE ...` to `Dk_composites_10k.txt` and bare PRP index lines (`3`, `5`, `7`, ...) to `stdout`.
+
 ---
 
 ## Independent Reproducibility Pipelines
+
+**Python dependencies for auxiliary data-mining & validation scripts (`Paper_02`–`Paper_04`):** Python `>= 3.9` with **`sympy>=1.13`** (required for `kronecker_symbol` in `Pell_validation.py`), `pandas`, `numpy`, and `matplotlib` (Note: the core zero-float V2/V4 audit suite in `scripts/Audit_V2_V4/` uses only the Python standard library and `gcc`).
 
 ### 0. Special-Prime Prefactors, 10¹¹ Joint Table & Zero-Float Audit (`Tech Note 02 v4.0` & `Paper 02 v2.0`)
 
@@ -171,7 +190,7 @@ gcc -O3 -Wall -Wextra -Werror audit_lot4_deterministe.c -o audit_lot4_determinis
 ./audit_lot4_deterministe
 
 # 2. Exact symbolic derivations (degree-5 factorization of nu_l, lattice sums s<=300, 10^24 fixed-point tails)
-python3 audit_lot4_symbolique.py
+python3 -I audit_lot4_symbolique.py
 
 # 3. Cyclotomic obstruction of 2, (8,4) & (8,8) real-signature matrices, and Galois closure thresholds
 python3 -I audit_lot3_galois_disjointness.py
@@ -194,10 +213,10 @@ Executes algebraic sanity checks, NSW candidate extraction, OpenMP trial-divisio
 cd scripts/Paper_01/
 
 # 1. Structural Sanity Checks
-gcc -O3 -march=native -Wall -Wextra -Werror pell_lemma.c -o pell_lemma
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror pell_lemma.c -o pell_lemma
 ./pell_lemma > ../../proof_and_logs/Paper_01/stdout_pell_lemma.log
 
-# 2. Divisor Extraction & NSW Parallel PRP Sieve (k <= 10,000)
+# 2. Divisor Extraction (writes to stdout) & NSW Parallel PRP Sieve (k <= 10,000)
 gcc -O3 -march=native -Wall -Wextra -Werror generateur_diviseurs.c -lgmp -o generateur_diviseurs
 ./generateur_diviseurs 10000 > ../../proof_and_logs/Paper_01/Dk_composites_10k.txt
 
@@ -219,10 +238,11 @@ python3 quadclassunit.py > ../../proof_and_logs/Paper_01/quadclassunit.log
 
 ### 2. Paper 02: Orbit Densities & `10^11` Segmented Hardware Sieve
 
-Generates the `10^11` joint-state density matrices across `95,368` segments, maps orbital topologies via BSGS, and cross-validates the Kummer–Chebotarev analytical models.
+Generates the `10^11` joint-state density matrices across `95,368` segments, includes reconstructed single-run sieves intended to reproduce (not re-run at full scale) the `MAT_` and `P_` result lines of `colab_stdout_matrix.log` (`10^9`) and `colab_stdout_densities.log` (`10^11`), maps orbital topologies via BSGS, and cross-validates the Kummer–Chebotarev analytical models.
 
 ```bash
 cd scripts/Paper_02/
+mkdir -p scratch
 
 # 1. Segmented Hardware Sieve (10^11 limit, 95,368 chunks across 8 execution windows)
 gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror pell_orbits_v3.c -o pell_orbits_v3
@@ -237,29 +257,49 @@ export OMP_NUM_THREADS=$(nproc)
 ./pell_orbits_v3 100000000000 80000 90000 > ../../proof_and_logs/Paper_02/run_05_2.txt # even=147298359, odd=60649448
 ./pell_orbits_v3 100000000000 90000 95368 > ../../proof_and_logs/Paper_02/run_05_3.txt # even=78788340,  odd=32442834
 
-# Aggregate all segment matrices (N = 514,742,484 triple-split primes)
 python3 sum_mats.py ../../proof_and_logs/Paper_02/run_*.txt > ../../proof_and_logs/Paper_02/matrice_complete.txt
 
-# 2. Fast Local Sieve (10^9 scale verification)
-gcc -O3 -march=native -Wall -Wextra -Werror crible_densites_10e9.c -o crible_densites_10e9
-./crible_densites_10e9 > ../../proof_and_logs/Paper_02/colab_stdout_densities.log
+# 2. Reconstructed Matrix & Chebotarev Sieves — intended to reproduce archived MAT_ / P_ lines (not re-run at full 10^9 / 10^11 scale)
+# Write to scratch/ so archived logs (which begin with a Commands:/Results: header block) are never overwritten:
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror pell_orbits_v2.c -o pell_orbits_v2
+./pell_orbits_v2 10000000 > scratch/matrix_10e7.out          # smoke test at 10^7 (agrees identically with `./pell_orbits_v3 10000000`)
+# Full 10^9 comparison of MAT_ lines only:
+# ./pell_orbits_v2 1000000000 > scratch/matrix_10e9.out && diff -u <(grep '^MAT_' ../../proof_and_logs/Paper_02/colab_stdout_matrix.log) scratch/matrix_10e9.out
+
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror crible_unifie_p1_p7.c -o crible_unifie_p1_p7
+./crible_unifie_p1_p7 10000000 > scratch/densities_10e7.out  # smoke test at 10^7
+# Full 10^11 comparison of P_ lines only:
+# ./crible_unifie_p1_p7 100000000000 > scratch/densities_10e11.out && diff -u <(grep '^P_' ../../proof_and_logs/Paper_02/colab_stdout_densities.log) scratch/densities_10e11.out
+
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror crible_densites_10e9.c -o crible_densites_10e9
+./crible_densites_10e9 10000000 > scratch/densites_p1_10e7.out  # pass 1000000000 for full 10^9 run
 
 # 3. Orbital Cartography & Immersion Indexing
+gcc -O3 -march=native -Wall -Wextra -Werror moteur_csv.c -o moteur_csv
+./moteur_csv > ../../proof_and_logs/Paper_02/cartographie_pell_1M.csv
+
+# Smoke test only for O(p) direct-recurrence baseline (writes scratch/cartographie_pell.csv; archived CSV is truncated at p = 14,117,111)
+gcc -O3 -march=native -Wall -Wextra -Werror cartographie_pell.c -o scratch/cartographie_pell
+(cd scratch && ./cartographie_pell 100000)
+
 gcc -O3 -march=native -Wall -Wextra -Werror fast_cartographie_pell.c -o fast_cartographie_pell
-./fast_cartographie_pell 100000000 > ../../proof_and_logs/Paper_02/cartographie_pell_opt.csv
+./fast_cartographie_pell 100000000 && mv cartographie_pell_opt.csv ../../proof_and_logs/Paper_02/
 
 gcc -O3 -march=native -Wall -Wextra -Werror analyser_grille_immersion.c -o analyser_grille_immersion
 ./analyser_grille_immersion && mv grille_immersion.csv ../../proof_and_logs/Paper_02/
-python3 croiser_kummer.py
 
-# 4. Data Mining, Legendre Mappings & Kummer-Chebotarev Validation
-gcc -O3 -march=native -Wall -Wextra -Werror moteur_csv.c -o moteur_csv
-./moteur_csv ../../proof_and_logs/Paper_02/cartographie_pell_opt.csv
+# 4. Data Mining, Legendre Mappings & Kummer-Chebotarev Validation (link archived CSVs into CWD)
+ln -sf ../../proof_and_logs/Paper_02/cartographie_pell.csv .
+ln -sf ../../proof_and_logs/Paper_02/cartographie_pell_opt.csv .
+ln -sf ../../proof_and_logs/Paper_02/grille_immersion.csv .
+
+python3 croiser_kummer.py
 python3 extract2.py
 python3 analyse_symboles.py
 python3 exclusions.py
 python3 modeles_kummer_chebotarev.py
-python3 pell_validation.py
+python3 Pell_validation.py              # requires sympy>=1.13; default D_MAX=50000 (add `--d-max 5000` for a quick check)
+rm -f cartographie_pell.csv cartographie_pell_opt.csv grille_immersion.csv matrice_exclusion_legendre.pdf
 ```
 
 ### 3. Paper 03: Structural Arithmetic, Modulo-12 Coverings & Sophie Germain Pairs
@@ -271,9 +311,11 @@ cd scripts/Paper_03/
 gcc -O3 -march=native -Wall -Wextra -Werror certificateur_pocklington.c -lgmp -o certificateur_pocklington
 ./certificateur_pocklington 3000 > ../../proof_and_logs/Paper_03/stdout_pocklington_k3000.log
 
+ln -sf ../../proof_and_logs/Paper_03/cartographie_pell.csv .
 python3 purity_8192.py
 python3 modulo.py
 python3 constantes_asymptotiques.py
+rm -f cartographie_pell.csv
 ```
 
 ### 4. Paper 04: Universal Generalization & Fibonacci–Lucas Norm Forms
@@ -285,20 +327,37 @@ cd scripts/Paper_04/
 gcc -O3 -march=native -Wall -Wextra -Werror crible_fibonacci_lucas.c -lgmp -o crible_fibonacci_lucas
 ./crible_fibonacci_lucas 1000
 
-python3 pell_validation.py
+gcc -O3 -march=native -Wall -Wextra -Werror analyser_immersion.c -o analyser_immersion
+./analyser_immersion && mv grille_immersion.csv ../../proof_and_logs/Paper_04/
+
+ln -sf ../../proof_and_logs/Paper_04/cartographie_pell_opt.csv .
+ln -sf ../../proof_and_logs/Paper_04/grille_immersion.csv .
+python3 croiser_kummer.py
+rm -f cartographie_pell_opt.csv grille_immersion.csv
+
+python3 Pell_validation.py              # requires sympy>=1.13; default D_MAX=50000 (add `--d-max 5000` for a quick check)
 python3 dynamique_orbites.py
 python3 exploration_systemes_couvrants.py
 ```
 
 ### 5. Paper 05 & Lean 4 Formalization Verification
 
+In `proof_and_logs/Paper_05/`, `Dk_composites_10k.txt` and `colab_stdout_k10000.log` are archived copies of the `Paper_01` outputs, whereas `scripts/Paper_05/generateur_diviseurs.c` and `scripts/Paper_05/crible_nsw_omp.c` implement a standalone odd-<i>k</i> NSW variant (2<i>D<sub>k</sub></i> = <i>H<sub>k</sub></i><sup>2</sup> − 3, <i>k</i> ≥ 3) writing `PREMIER_OU_PRP` status lines and bare PRP index lines; the smoke-test commands below write their outputs into `scratch/` so the archived `Paper_01`-format logs are preserved untouched.
+
 ```bash
-# Capstone pipeline (Paper 05)
 cd scripts/Paper_05/
-gcc -O3 -march=native -Wall -Wextra -Werror generateur_diviseurs.c -lgmp -o generateur_diviseurs
-./generateur_diviseurs 10000 > ../../proof_and_logs/Paper_05/Dk_composites_10k.txt
-gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror crible_nsw_omp.c -lgmp -o crible_nsw_omp
-./crible_nsw_omp 10000 100000000 > ../../proof_and_logs/Paper_05/colab_stdout_k10000.log
+mkdir -p scratch
+
+# Smoke test only (writes outputs into scratch/ without overwriting archived Paper_01-format logs):
+gcc -O3 -march=native -Wall -Wextra -Werror generateur_diviseurs.c -lgmp -o scratch/generateur_diviseurs
+(cd scratch && ./generateur_diviseurs 10000)                 # writes scratch/Dk_composites_10k.txt (`PREMIER_OU_PRP` format)
+
+gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror crible_nsw_omp.c -lgmp -o scratch/crible_nsw_omp
+./scratch/crible_nsw_omp 10000 100000000 > scratch/nsw_prp_indices_k10000.log
+
+# ECPP certification of the 9 large odd-k primes (83 <= k <= 3663; archived log also includes the Colab apt-get preamble)
+chmod +x Deploy.sh
+./Deploy.sh > scratch/ecpp_9certs.log && mv Dk_ECPP_certificates.zip scratch/ECPP_Certificates.zip
 
 # Formal machine-checked algebraic identities, modulo-12 covering partition & modulo-24 lock (Lean 4)
 cd ../../lean/
@@ -306,14 +365,14 @@ lake build
 ```
 
 #### Scope of the Lean 4 Formalization (`lean/`, CI-verified via `lake build`) vs. Manuscript Proofs
-To keep machine-checked statements strictly separated from paper-only Galois, Sylow-order, and Chebotarev proofs:
+Each Lean 4 module is numbered after its canonical manuscript:
 - **Mechanically verified in `lean/` (`0` `sorry`, `0` custom axioms, `0` `native_decide`):**
   - `Core.lean`: Pell fundamental identity <i>H<sub>k</sub></i><sup>2</sup> − 2<i>P<sub>k</sub></i><sup>2</sup> = (−1)<sup><i>k</i></sup>.
-  - `Paper1_PellNormForms.lean`: parity of <i>D<sub>k</sub></i>, <i>D<sub>k</sub></i> ≡ 7 (mod 8) for odd <i>k</i>, 7 ∤ <i>D<sub>k</sub></i>, and (<i>P<sub>k</sub></i><sup>2</sup> − 1)<sup>2</sup> − <i>D<sub>k</sub></i> <i>P<sub>k</sub></i><sup>2</sup> = 1.
-  - `Paper2_StructuralArithmetic.lean`: affine coupling <i>E<sub>k</sub></i> = 2<i>D<sub>k</sub></i> + (−1)<sup><i>k</i></sup> + 2, Cassini folding <i>E</i><sub>2<i>m</i>+2</sub> = <i>H</i><sub>2<i>m</i>+1</sub><i>H</i><sub>2<i>m</i>+3</sub>, BLS identity <i>E</i><sub>2<i>m</i>+1</sub> + 1 = 2<i>P</i><sub>2<i>m</i></sub><i>P</i><sub>2<i>m</i>+2</sub>, and modulo-12 covering partition 5 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6) ∨ 7 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6).
-  - `Paper3_UniversalGeneralization.lean`: universal determinant identity <i>y<sub>k</sub></i><sup>2</sup> − <i>d</i> = <i>y</i><sub><i>k</i>−1</sub><i>y</i><sub><i>k</i>+1</sub> − (<i>d</i> − <i>y</i><sub>1</sub><sup>2</sup> <i>N</i><sup><i>k</i>−1</sup>), ring congruence core (`IsSquare` in `ZMod p`) of the neighbor splitting criterion, and Fibonacci–Lucas coupling <i>L</i><sup>2</sup> − 2 = 5(<i>F</i><sup>2</sup> − 2) + 4.
-  - `Paper4_SpecialPrimesMod24.lean`: pure modular congruence implication of `mod_24_lock` (<i>p</i> ≡ ±1 (mod 8) ∧ <i>p</i> ≡ ±1 (mod 12) ⟹ <i>p</i> ≡ ±1 (mod 24) and <i>p</i> ≡ 23 (mod 24) ⟺ (<i>p</i> − 1) mod 2 = 0 ∧ (<i>p</i> − 1) mod 4 ≠ 0 ∧ (<i>p</i> − 1) mod 3 ≠ 0) and exact rational identities (`424/391`, `178/159`, `119/124` from given rational inputs).
-  - `Paper5_NSWReduction.lean`: NSW algebraic identity 2<i>D</i><sub>2<i>m</i>+1</sub> = <i>H</i><sub>2<i>m</i>+1</sub><sup>2</sup> − 3.
+  - `Paper01_PellNormForms.lean` (*Paper 01*): parity of <i>D<sub>k</sub></i>, <i>D<sub>k</sub></i> ≡ 7 (mod 8) for odd <i>k</i>, 7 ∤ <i>D<sub>k</sub></i>, and (<i>P<sub>k</sub></i><sup>2</sup> − 1)<sup>2</sup> − <i>D<sub>k</sub></i> <i>P<sub>k</sub></i><sup>2</sup> = 1.
+  - `Paper02_SpecialPrimesMod24.lean` (*Paper 02 & Tech Note 02*): pure modular congruence implication of `mod_24_lock` (<i>p</i> ≡ ±1 (mod 8) ∧ <i>p</i> ≡ ±1 (mod 12) ⟹ <i>p</i> ≡ ±1 (mod 24) and <i>p</i> ≡ 23 (mod 24) ⟺ (<i>p</i> − 1) mod 2 = 0 ∧ (<i>p</i> − 1) mod 4 ≠ 0 ∧ (<i>p</i> − 1) mod 3 ≠ 0) and exact rational identities (`424/391`, `178/159`, `119/124` from given rational inputs).
+  - `Paper03_StructuralArithmetic.lean` (*Paper 03*): affine coupling <i>E<sub>k</sub></i> = 2<i>D<sub>k</sub></i> + (−1)<sup><i>k</i></sup> + 2, Cassini folding <i>E</i><sub>2<i>m</i>+2</sub> = <i>H</i><sub>2<i>m</i>+1</sub><i>H</i><sub>2<i>m</i>+3</sub>, BLS identity <i>E</i><sub>2<i>m</i>+1</sub> + 1 = 2<i>P</i><sub>2<i>m</i></sub><i>P</i><sub>2<i>m</i>+2</sub>, and modulo-12 covering partition 5 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6) ∨ 7 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6).
+  - `Paper04_UniversalGeneralization.lean` (*Paper 04*): universal determinant identity <i>y<sub>k</sub></i><sup>2</sup> − <i>d</i> = <i>y</i><sub><i>k</i>−1</sub><i>y</i><sub><i>k</i>+1</sub> − (<i>d</i> − <i>y</i><sub>1</sub><sup>2</sup> <i>N</i><sup><i>k</i>−1</sup>), ring congruence core (`IsSquare` in `ZMod p`) of the neighbor splitting criterion, and Fibonacci–Lucas coupling <i>L</i><sup>2</sup> − 2 = 5(<i>F</i><sup>2</sup> − 2) + 4.
+  - `Paper05_NSWReduction.lean` (*Paper 05 & Tech Note 01*): NSW algebraic identity 2<i>D</i><sub>2<i>m</i>+1</sub> = <i>H</i><sub>2<i>m</i>+1</sub><sup>2</sup> − 3.
 - **Proven in the manuscripts (`TN02` v4.0, `P02` v2.0) and NOT formalized in Lean 4:** quadratic reciprocity (2/<i>p</i>) = (3/<i>p</i>) = 1 ⟹ <i>p</i> ≡ ±1 (mod 24), finite-group Sylow order characterizations of ε mod <i>p</i>, (8, 4) and (8, 4(<i>ℓ</i> − 1)) real-signature Kummer maximality of <i>W</i><sub>2</sub> and <i>W</i><sub>3</sub>, Galois closure thresholds and subfield intersections of Gal(ℒ<sub><i>a</i>,<i>b</i></sub> / <i>B</i><sub><i>a</i>,<i>b</i></sub>), and all unconditional Dirichlet–Chebotarev natural densities (`[D]`), while infinite-tail Euler products over <i>ℓ</i> ≥ 5, 7 remain conditional on GRH (`[H]`).
 
 ---
@@ -339,7 +398,7 @@ If you use this codebase, the primality certificates, or the Kummer–Chebotarev
   version      = {2.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25163310},
-  url          = {[https://doi.org/10.5281/zenodo.25163310](https://doi.org/10.5281/zenodo.25163310)}
+  url          = {https://doi.org/10.5281/zenodo.25163310}
 }
 
 @misc{moulin2026specialprime,
@@ -350,7 +409,7 @@ If you use this codebase, the primality certificates, or the Kummer–Chebotarev
   version      = {4.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25163737},
-  url          = {[https://doi.org/10.5281/zenodo.25163737](https://doi.org/10.5281/zenodo.25163737)}
+  url          = {https://doi.org/10.5281/zenodo.25163737}
 }
 ```
 

@@ -57,3 +57,4 @@ lean/.lake/
 .lake/
 *.olean
 scripts/Audit_V2_V4/audit_lot4_deterministe
+scratch/
