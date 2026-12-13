@@ -1,0 +1,52 @@
+name: Zero-Float Audits & Lean 4 Formalization
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  zero-float-audits:
+    name: C/Python Deterministic & Symbolic Audits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile and run pure-integer Sylow & witness audit (C)
+        working-directory: scripts/Audit_V2_V4
+        run: |
+          gcc -O3 -Wall -Wextra -Werror audit_lot4_deterministe.c -o audit_lot4_deterministe
+          ./audit_lot4_deterministe
+
+      - name: Run exact symbolic & fixed-point Euler-tail audit (Python)
+        working-directory: scripts/Audit_V2_V4
+        run: python3 -I audit_lot4_symbolique.py
+
+      - name: Run Galois closure & finite witness certificate audit (Python)
+        working-directory: scripts/Audit_V2_V4
+        run: python3 -I audit_lot3_galois_disjointness.py
+
+      - name: Run closed-form 10^11 Table 2 subgroup-parity audit (Python)
+        working-directory: scripts/Audit_V2_V4
+        run: python3 -I audit_table2_10e11.py
+
+  lean4-proofs:
+    name: Lean 4 Formal Proofs (lake build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Lean 4 formalization with Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          test: false
+          lint: false
+          mk_all-check: false

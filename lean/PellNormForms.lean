@@ -1,0 +1,6 @@
+import PellNormForms.Core
+import PellNormForms.Paper1_PellNormForms
+import PellNormForms.Paper2_StructuralArithmetic
+import PellNormForms.Paper3_UniversalGeneralization
+import PellNormForms.Paper4_SpecialPrimesMod24
+import PellNormForms.Paper5_NSWReduction
