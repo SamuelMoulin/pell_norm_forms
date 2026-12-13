@@ -8,31 +8,33 @@
 
 This repository contains the computational sieves, deterministic algebraic audit scripts, Lean 4 formalizations, execution logs, and primality certificates supporting the research program on the Pell norm form sequence
 
-$$D_k = P_k^2 - 2 = \mathrm{N}_{\mathbb{Q}(\sqrt{2})/\mathbb{Q}}(P_k + \sqrt{2}) \qquad (k \ge 1,\ \text{OEIS A395408}),$$
+```math
+D_k = P_k^2 - 2 = \mathrm{N}_{\mathbb{Q}(\sqrt{2})/\mathbb{Q}}(P_k + \sqrt{2}) \qquad (k \ge 1,\ \text{OEIS A395408}),
+```
 
-its half-companion dual $E_k = H_k^2 - 2$ ($E_k = 2D_k + 1$ for odd $k$), and its universal generalization $D_k^{(d)} = y_k^2 - d$ across all real quadratic fields $\mathbb{Q}(\sqrt{d})$.
+its half-companion dual $`E_k = H_k^2 - 2`$ ($`E_k = 2D_k + 1`$ for odd $`k`$), and its universal generalization $`D_k^{(d)} = y_k^2 - d`$ across all real quadratic fields $`\mathbb{Q}(\sqrt{d})`$.
 
-Every numerical sieve and modular detector in this codebase is engineered for **strict integer arithmetic** (`uint64_t`, `__int128`, GMP `mpz_t`, and exact rational/symbolic verification in $\mathbb{Z}[\ell]$). Floating-point types (`float`, `double`) and `<math.h>` routines are excluded from all deterministic sieves and algebraic detectors to prevent precision drift.
+Every numerical sieve and modular detector in this codebase is engineered for **strict integer arithmetic** (`uint64_t`, `__int128`, GMP `mpz_t`, and exact rational/symbolic verification in $`\mathbb{Z}[\ell]`$). Floating-point types (`float`, `double`) and `<math.h>` routines are excluded from all deterministic sieves and algebraic detectors to prevent precision drift.
 
 ---
 
-## Key Results Summary (Unconditional Special-Prime Prefactors & GRH-Conditional $\delta_2$)
+## Key Results Summary (Unconditional Special-Prime Prefactors & GRH-Conditional $`\delta_2`$)
 
 We enforce strict epistemic status labels across the entire corpus: **`[P]`** algebraically proven, **`[D]`** natural density proven unconditionally via Dirichlet–Chebotarev and finite-tail bounds, **`[H]`** infinite-product Artin–Hooley–Stephens heuristic (rigorous under GRH), and **`[M]`** empirically measured in pure integer arithmetic with binomial standard error.
 
 | Quantity / Structural Statement | Exact Closed Form / Value | Epistemic Status | Primary Reference |
 | :--- | :--- | :---: | :--- |
-| Certified odd-index primes of $D_k = P_k^2 - 2$ ($k \le 10\,000$) | $15$ odd indices up to $k = 3663$ ($2\,804$ digits) + $D_2 = 2$ | **`[P]`** (APR-CL / ECPP) | Paper 01, Tech Note 01 |
-| Cyclotomic obstruction of generator $2$ in $\langle 2,\varepsilon,\xi,\varphi\rangle$ | $2 = (\zeta_8+\zeta_8^{-1})^2$, $2\varepsilon^2 = (\zeta_{16}+\zeta_{16}^{-1})^4$ | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Prop. 5) |
-| Abelian-subfield signature & $2$-maximality of $W_2 = \langle\varepsilon,\xi,\varphi\rangle$ | $[E_n(W_2^{1/2^n}) : E_n] = 2^{3n}$ via $(8,4)$ real signatures | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 5, Thm. 1) |
-| Unconditional $2$-adic channel densities & parity coupling | $f_2^{(E)} = \frac{19}{28}$, $f_2^{(O)} = \frac{17}{28}$, $J_1 = \frac{1}{20}$, $f_2^{(E\cap O)} = \frac{21}{40}$ | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 6, Thm. 2, Prop. 8); Paper 02 (v2.0, Thm. 2.3) |
-| Modulo $24$ deterministic lock on $\{\chi_2 = \chi_3 = 1\}$ | $p \equiv -1 \pmod{24} \iff s = 1 \iff s_3 = 0$ ($0/28\,457$ exc.) | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Thm. 3); Paper 02 (v2.0, Thm. 2.1) |
-| Linear disjointness of $2$- and $3$-adic Kummer towers | $\mathrm{Gal}(\mathcal{L}_{a,b}/B_{a,b}) \cong (\mathbb{Z}/2^a\mathbb{Z})^3 \times \mathbb{Z}/2\mathbb{Z} \times (\mathbb{Z}/3^b\mathbb{Z})^3 \times \mathbb{Z}/3\mathbb{Z}$ | **`[P]+[D]`** (no GRH) | **Canonical:** Tech Note 02 (v4.0, Thms. 4–5) |
-| Exact cross-tower couplings, $S_w$, & $10^{11}$ joint table | $\kappa_O = \frac{424}{391}$, $\kappa_\cap = \frac{178}{159}$, $j_3 = \frac{53}{60}$, $j_5 = \frac{47}{52}$, $S_w = \frac{1463}{1612}\Lambda_7$ | **`[P]+[D]`** ($\times$ **`[H]`** tail) | **Canonical:** Tech Note 02 (v4.0, Cors. 1–2); Paper 02 (v2.0, §3, App. A) |
-| Generic joint factor ($\ell \ge 7$) & unified odd-$\ell$ correction | $\nu_\ell = 1 - \frac{\ell}{(\ell-1)(\ell^2+1)}$, $\mu_\ell = 1 - \frac{c_\ell \ell^{1-2a}}{\ell^3-1}$ | **`[P]`** formula / **`[H]`** tail | **Canonical:** Tech Note 02 (v4.0, Props. 1, 9); Paper 04 (v2.0, §5) |
-| GRH-conditional global divisor density $\delta_2$ of $D_k = P_k^2 - 2$ | $\delta_2 = 0.223509$ (at $2.5\cdot 10^7$: direct $0.223313$, $-0.59\text{ SE}$; debiased $0.223477$, $-0.10\text{ SE}$) | **`[P]+[D]`** $\times$ **`[H]`** (GRH) + **`[M]`** | Tech Note 02 (v4.0, §6) |
-| Modulo-$12$ covering partition of $H_k^2 + 6$ | $\{5, 7\}$ partitions $\mathbb{Z}/12\mathbb{Z}$ ($3$ overlaps $k \equiv 2 \pmod 4$) | **`[P]`** (finite identity in Lean 4) | Paper 03 (v2.0, Thm. 3.2) |
-| Sophie Germain pairs $(D_k, E_k) = (P_k^2-2, H_k^2-2)$ | Exactly $2$ pairs $(23,47)$ ($k=3$) and $(28\,559, 57\,119)$ ($k=7$) in $k \le 10\,000$ | **`[P]+[M]`** ($k \le 10\,000$) / Conjecture (BH) | Paper 03 (v2.0, §7) |
+| Certified odd-index primes of $`D_k = P_k^2 - 2`$ ($`k \le 10\,000`$) | $`15`$ odd indices up to $`k = 3663`$ ($`2\,804`$ digits) + $`D_2 = 2`$ | **`[P]`** (APR-CL / ECPP) | Paper 01, Tech Note 01 |
+| Cyclotomic obstruction of generator $`2`$ in $`\langle 2,\varepsilon,\xi,\varphi\rangle`$ | $`2 = (\zeta_8+\zeta_8^{-1})^2`$, $`2\varepsilon^2 = (\zeta_{16}+\zeta_{16}^{-1})^4`$ | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Prop. 5) |
+| Abelian-subfield signature & 2-maximality of $`W_2 = \langle\varepsilon,\xi,\varphi\rangle`$ | $`[E_n(W_2^{1/2^n}) : E_n] = 2^{3n}`$ via $`(8,4)`$ real signatures | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 5, Thm. 1) |
+| Unconditional 2-adic channel densities & parity coupling | $`f_2^{(E)} = \frac{19}{28}`$, $`f_2^{(O)} = \frac{17}{28}`$, $`J_1 = \frac{1}{20}`$, $`f_2^{(E\cap O)} = \frac{21}{40}`$ | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 6, Thm. 2, Prop. 8); Paper 02 (v2.0, Thm. 2.3) |
+| Modulo-24 deterministic lock on $`\{\chi_2 = \chi_3 = 1\}`$ | $`p \equiv -1 \pmod{24} \iff s = 1 \iff s_3 = 0`$ ($`0/28\,457`$ exc.) | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Thm. 3); Paper 02 (v2.0, Thm. 2.1) |
+| Linear disjointness of 2- and 3-adic Kummer towers | $`\mathrm{Gal}(\mathcal{L}_{a,b}/B_{a,b}) \cong (\mathbb{Z}/2^a\mathbb{Z})^3 \times \mathbb{Z}/2\mathbb{Z} \times (\mathbb{Z}/3^b\mathbb{Z})^3 \times \mathbb{Z}/3\mathbb{Z}`$ | **`[P]+[D]`** (no GRH) | **Canonical:** Tech Note 02 (v4.0, Thms. 4–5) |
+| Exact cross-tower couplings, $`S_w`$, & $`10^{11}`$ joint table | $`\kappa_O = \frac{424}{391}`$, $`\kappa_\cap = \frac{178}{159}`$, $`j_3 = \frac{53}{60}`$, $`j_5 = \frac{47}{52}`$, $`S_w = \frac{1463}{1612}\Lambda_7`$ | **`[P]+[D]`** ($`\times`$ **`[H]`** tail) | **Canonical:** Tech Note 02 (v4.0, Cors. 1–2); Paper 02 (v2.0, §3, App. A) |
+| Generic joint factor ($`\ell \ge 7`$) & unified odd $`\ell`$ correction | $`\nu_\ell = 1 - \frac{\ell}{(\ell-1)(\ell^2+1)}`$, $`\mu_\ell = 1 - \frac{c_\ell \ell^{1-2a}}{\ell^3-1}`$ | **`[P]`** formula / **`[H]`** tail | **Canonical:** Tech Note 02 (v4.0, Props. 1, 9); Paper 04 (v2.0, §5) |
+| GRH-conditional global divisor density $`\delta_2`$ of $`D_k = P_k^2 - 2`$ | $`\delta_2 = 0.223509`$ (at $`2.5\cdot 10^7`$: direct $`0.223313`$, $`-0.59\text{ SE}`$; debiased $`0.223477`$, $`-0.10\text{ SE}`$) | **`[P]+[D]`** $`\times`$ **`[H]`** (GRH) + **`[M]`** | Tech Note 02 (v4.0, §6) |
+| Modulo-12 covering partition of $`H_k^2 + 6`$ | $`\{5, 7\}`$ partitions $`\mathbb{Z}/12\mathbb{Z}`$ ($`3`$ overlaps $`k \equiv 2 \pmod 4`$) | **`[P]`** (finite identity in Lean 4) | Paper 03 (v2.0, Thm. 3.2) |
+| Sophie Germain pairs $`(D_k, E_k) = (P_k^2-2, H_k^2-2)`$ | Exactly $`2`$ pairs $`(23,47)`$ ($`k=3`$) and $`(28\,559, 57\,119)`$ ($`k=7`$) in $`k \le 10\,000`$ | **`[P]+[M]`** ($`k \le 10\,000`$) / Conjecture (BH) | Paper 03 (v2.0, §7) |
 
 ---
 
@@ -41,15 +43,15 @@ We enforce strict epistemic status labels across the entire corpus: **`[P]`** al
 This corpus is maintained as a **versioned living research repository on Zenodo** (preprints and technical notes evolving through tracked versions rather than journal-submitted snapshots). To prevent cross-version drift, each theorem has a **single canonical owner** listed in the Key Results Registry above (and Table 1 of Paper 05 v2.0), and all inter-paper citations specify the exact Zenodo version (`v1.0`, `v2.0`, `v4.0`):
 
 ### Core Preprint Series & Monograph
-1. **Paper 01 (v1.0)** — *Norm Forms of Pell Numbers: The Sequence $P_k^2 - 2$* | [`10.5281/zenodo.20271558`](https://doi.org/10.5281/zenodo.20271558)
-2. **Paper 02 (v2.0)** — *Orbit Densities of the Pell Norm Form $P_k^2 - 2$: Unconditional Special-Prime Prefactors and $10^{11}$ Sieve Validation* | [`10.5281/zenodo.22774904`](https://doi.org/10.5281/zenodo.22774904)
+1. **Paper 01 (v1.0)** — *Norm Forms of Pell Numbers: The Sequence* $`P_k^2 - 2`$ | [`10.5281/zenodo.20271558`](https://doi.org/10.5281/zenodo.20271558)
+2. **Paper 02 (v2.0)** — *Orbit Densities of the Pell Norm Form* $`P_k^2 - 2`$ *— Unconditional Special-Prime Prefactors and* $`10^{11}`$ *Sieve Validation* | [`10.5281/zenodo.22774904`](https://doi.org/10.5281/zenodo.22774904)
 3. **Paper 03 (v2.0)** — *Structural Arithmetic of the Pell Norm Forms: Dualities, Covering Systems, and Sophie Germain Finiteness* | [`10.5281/zenodo.22775736`](https://doi.org/10.5281/zenodo.22775736)
 4. **Paper 04 (v2.0)** — *Universal Generalization of Norm Forms over Real Quadratic Fields: Algebraic Factorization, Neighbor Splitting, and Cyclotomic Entanglement* | [`10.5281/zenodo.22776239`](https://doi.org/10.5281/zenodo.22776239)
 5. **Paper 05 (v2.0, Monograph)** — *Norm Forms of Second-Order Recurrences: A Unified Theory* | [`10.5281/zenodo.22778420`](https://doi.org/10.5281/zenodo.22778420)
 
 ### Companion Technical Notes
-1. **Tech Note 01 (v2.0)** — *A Computational Census of Prime Values of the Pell Norm Form $P_k^2-2$: NSW Reduction and Certified Primality to $k=10\,000$* (`OEIS A395408`) | [`10.5281/zenodo.22776431`](https://doi.org/10.5281/zenodo.22776431)
-2. **Tech Note 02 (v4.0)** — *Special-Prime Corrections to the Divisor Density: Unification at odd $\ell$, $2$-maximality at $\ell=2$, Kummer-tower disjointness, and GRH-conditional assembly of $\delta_2$* | [`10.5281/zenodo.22776796`](https://doi.org/10.5281/zenodo.22776796)
+1. **Tech Note 01 (v2.0)** — *A Computational Census of Prime Values of the Pell Norm Form* $`P_k^2 - 2`$ *— NSW Reduction and Certified Primality to* $`k = 10\,000`$ (`OEIS A395408`) | [`10.5281/zenodo.22776431`](https://doi.org/10.5281/zenodo.22776431)
+2. **Tech Note 02 (v4.0)** — *Special-Prime Corrections to the Divisor Density: Unification at odd* $`\ell`$, *2-maximality at* $`\ell = 2`$, *Kummer-tower disjointness, and GRH-conditional assembly of* $`\delta_2`$ | [`10.5281/zenodo.22776796`](https://doi.org/10.5281/zenodo.22776796)
 
 ---
 
@@ -153,13 +155,13 @@ pell_norm_forms/
 
 ## Independent Reproducibility Pipelines
 
-### 0. Special-Prime Prefactors, $10^{11}$ Joint Table & Zero-Float Audit (`Tech Note 02 v4.0` & `Paper 02 v2.0`)
+### 0. Special-Prime Prefactors, $`10^{11}`$ Joint Table & Zero-Float Audit (`Tech Note 02 v4.0` & `Paper 02 v2.0`)
 
 Reproduces in seconds:
-1. Witness primes $p \in \{17, 41, 73, 97\}$ ($\mathbb{F}_{p^2}$ Frobenius on $16$-th roots of unity, biquadratic law $(\alpha(1+\alpha)/p) = \pm 1$, Galois branch fusion $\{s-1,s\}$ at $p=41$, and rejection of the false v2 condition with $8\,393/28\,458$ disagreements starting at $p=73$);
-2. Direct Pell recurrence check ($P_k^2 - 2 \bmod p$) vs. Sylow order detectors over all $2\,761$ primes $3 \le p \le 25\,000$ (`0` exceptions);
-3. Zero-exception deterministic verification of exact channel conditions and the modulo $24$ lock across $n = 28\,458$ ($\chi_2=\chi_3=1$), $n = 28\,457$ ($24 < p < 1.5\cdot 10^6$), $n = 23\,189$ ($\chi_2=\chi_5=1$), and $n = 14\,151$ (triple stratum);
-4. Unified multi-scale trajectory of $\widehat{\delta}_2(X)$ up to $X = 2.5 \times 10^7$ ($\pi(X) = 1\,565\,927$): direct estimate $0.223313 \pm 0.000332$ ($-0.000196$, $-0.59\text{ SE}$ from GRH-conditional $\delta_2 = 0.223509$), negative observed finite-sample Chebyshev shift across all examined cutoffs, and debiased estimate $0.223477$ ($-0.000032$, $-0.10\text{ SE}$).
+1. Witness primes $`p \in \{17, 41, 73, 97\}`$ ($`\mathbb{F}_{p^2}`$ Frobenius on 16-th roots of unity, biquadratic law $`(\alpha(1+\alpha)/p) = \pm 1`$, Galois branch fusion $`\{s-1,s\}`$ at $`p=41`$, and rejection of the false v2 condition with $`8\,393/28\,458`$ disagreements starting at $`p=73`$);
+2. Direct Pell recurrence check ($`P_k^2 - 2 \bmod p`$) vs. Sylow order detectors over all $`2\,761`$ primes $`3 \le p \le 25\,000`$ (`0` exceptions);
+3. Zero-exception deterministic verification of exact channel conditions and the modulo-24 lock across $`n = 28\,458`$ ($`\chi_2=\chi_3=1`$), $`n = 28\,457`$ ($`24 < p < 1.5\cdot 10^6`$), $`n = 23\,189`$ ($`\chi_2=\chi_5=1`$), and $`n = 14\,151`$ (triple stratum);
+4. Unified multi-scale trajectory of $`\widehat{\delta}_2(X)`$ up to $`X = 2.5 \times 10^7`$ ($`\pi(X) = 1\,565\,927`$): direct estimate $`0.223313 \pm 0.000332`$ ($`-0.000196`$, $`-0.59\text{ SE}`$ from GRH-conditional $`\delta_2 = 0.223509`$), negative observed finite-sample Chebyshev shift across all examined cutoffs, and debiased estimate $`0.223477`$ ($`-0.000032`$, $`-0.10\text{ SE}`$).
 
 ```bash
 cd scripts/Audit_V2_V4/
@@ -262,7 +264,7 @@ python3 pell_validation.py
 
 ### 3. Paper 03: Structural Arithmetic, Modulo-12 Coverings & Sophie Germain Pairs
 
-Evaluates affine dualities ($E_k = 2D_k + 1$ for odd $k$), verifies $2$-adic purity states, certifies Sophie Germain pairs via Pocklington's $N-1$ criterion, and computes Hardy–Littlewood–Bateman–Horn constants ($C_{SG}^{\mathrm{odd}} \approx 8.9 \pm 0.1$, $C_{SG} = 4\,C_{SG}^{\mathrm{odd}} \approx 35.5 \pm 0.5$).
+Evaluates affine dualities ($`E_k = 2D_k + 1`$ for odd $`k`$), verifies 2-adic purity states, certifies Sophie Germain pairs via Pocklington's $`N-1`$ criterion, and computes Hardy–Littlewood–Bateman–Horn constants ($`C_{SG}^{\mathrm{odd}} \approx 8.9 \pm 0.1`$, $`C_{SG} = 4\,C_{SG}^{\mathrm{odd}} \approx 35.5 \pm 0.5`$).
 
 ```bash
 cd scripts/Paper_03/
@@ -276,7 +278,7 @@ python3 constantes_asymptotiques.py
 
 ### 4. Paper 04: Universal Generalization & Fibonacci–Lucas Norm Forms
 
-Applies the neighbor splitting criterion $\mathcal{N}(d) = \{\operatorname{sf}(d^2-1), \operatorname{sf}(d^2+1)\}$ across real quadratic fields, verifies Pell-fiber target exponents $e_\pm(d)$, sharp covering-density bounds $\rho_p \le 8/\pi_P(p)$ ($d < 20\,000$), and the Fibonacci–Lucas affine coupling $E_n = 5D_n + 4$.
+Applies the neighbor splitting criterion $`\mathcal{N}(d) = \{\mathrm{sf}(d^2-1), \mathrm{sf}(d^2+1)\}`$ across real quadratic fields, verifies Pell-fiber target exponents $`e_\pm(d)`$, sharp covering-density bounds $`\rho_p \le 8/\pi_P(p)`$ ($`d < 20\,000`$), and the Fibonacci–Lucas affine coupling $`E_n = 5D_n + 4`$.
 
 ```bash
 cd scripts/Paper_04/
@@ -306,20 +308,20 @@ lake build
 #### Scope of the Lean 4 Formalization (`lean/`, CI-verified via `lake build`) vs. Manuscript Proofs
 To keep machine-checked statements strictly separated from paper-only Galois, Sylow-order, and Chebotarev proofs:
 - **Mechanically verified in `lean/` (`0` `sorry`, `0` custom axioms, `0` `native_decide`):**
-  - `Core.lean`: Pell fundamental identity $H_k^2 - 2P_k^2 = (-1)^k$.
-  - `Paper1_PellNormForms.lean`: parity of $D_k$, $D_k \equiv 7 \pmod 8$ for odd $k$, $7 \nmid D_k$, and $(P_k^2-1)^2 - D_k P_k^2 = 1$.
-  - `Paper2_StructuralArithmetic.lean`: affine coupling $E_k = 2D_k + (-1)^k + 2$, Cassini folding $E_{2m+2} = H_{2m+1}H_{2m+3}$, BLS identity $E_{2m+1}+1 = 2P_{2m}P_{2m+2}$, and modulo-$12$ covering partition $5 \mid (H_k^2+6) \lor 7 \mid (H_k^2+6)$.
-  - `Paper3_UniversalGeneralization.lean`: universal determinant identity $y_k^2 - d = y_{k-1}y_{k+1} - (d - y_1^2 N^{k-1})$, ring congruence core (`IsSquare` in `ZMod p`) of the neighbor splitting criterion, and Fibonacci–Lucas coupling $L^2-2 = 5(F^2-2)+4$.
-  - `Paper4_SpecialPrimesMod24.lean`: pure modular congruence implication of `mod_24_lock` ($p \equiv \pm 1 \pmod 8 \land p \equiv \pm 1 \pmod{12} \implies p \equiv \pm 1 \pmod{24}$ and $p \equiv 23 \pmod{24} \iff (p-1)\bmod 2 = 0 \land (p-1)\bmod 4 \neq 0 \land (p-1)\bmod 3 \neq 0$) and exact rational identities (`424/391`, `178/159`, `119/124` from given rational inputs).
-  - `Paper5_NSWReduction.lean`: NSW algebraic identity $2D_{2m+1} = H_{2m+1}^2 - 3$.
-- **Proven in the manuscripts (`TN02` v4.0, `P02` v2.0) and NOT formalized in Lean 4:** quadratic reciprocity $(2/p)=(3/p)=1 \implies p\equiv\pm 1\pmod{24}$, finite-group Sylow order characterizations of $\varepsilon \bmod p$, $(8,4)$ and $(8,4(\ell-1))$ real-signature Kummer maximality of $W_2$ and $W_3$, Galois closure thresholds and subfield intersections of $\mathrm{Gal}(\mathcal{L}_{a,b}/B_{a,b})$, and all unconditional Dirichlet–Chebotarev natural densities (`[D]`), while infinite-tail Euler products over $\ell \ge 5, 7$ remain conditional on GRH (`[H]`).
+  - `Core.lean`: Pell fundamental identity $`H_k^2 - 2P_k^2 = (-1)^k`$.
+  - `Paper1_PellNormForms.lean`: parity of $`D_k`$, $`D_k \equiv 7 \pmod 8`$ for odd $`k`$, $`7 \nmid D_k`$, and $`(P_k^2-1)^2 - D_k P_k^2 = 1`$.
+  - `Paper2_StructuralArithmetic.lean`: affine coupling $`E_k = 2D_k + (-1)^k + 2`$, Cassini folding $`E_{2m+2} = H_{2m+1}H_{2m+3}`$, BLS identity $`E_{2m+1}+1 = 2P_{2m}P_{2m+2}`$, and modulo-12 covering partition $`5 \mid (H_k^2+6) \lor 7 \mid (H_k^2+6)`$.
+  - `Paper3_UniversalGeneralization.lean`: universal determinant identity $`y_k^2 - d = y_{k-1}y_{k+1} - (d - y_1^2 N^{k-1})`$, ring congruence core (`IsSquare` in `ZMod p`) of the neighbor splitting criterion, and Fibonacci–Lucas coupling $`L^2-2 = 5(F^2-2)+4`$.
+  - `Paper4_SpecialPrimesMod24.lean`: pure modular congruence implication of `mod_24_lock` ($`p \equiv \pm 1 \pmod 8 \land p \equiv \pm 1 \pmod{12} \implies p \equiv \pm 1 \pmod{24}`$ and $`p \equiv 23 \pmod{24} \iff (p-1)\bmod 2 = 0 \land (p-1)\bmod 4 \neq 0 \land (p-1)\bmod 3 \neq 0`$) and exact rational identities (`424/391`, `178/159`, `119/124` from given rational inputs).
+  - `Paper5_NSWReduction.lean`: NSW algebraic identity $`2D_{2m+1} = H_{2m+1}^2 - 3`$.
+- **Proven in the manuscripts (`TN02` v4.0, `P02` v2.0) and NOT formalized in Lean 4:** quadratic reciprocity $`(2/p)=(3/p)=1 \implies p\equiv\pm 1\pmod{24}`$, finite-group Sylow order characterizations of $`\varepsilon \bmod p`$, $`(8,4)`$ and $`(8,4(\ell-1))`$ real-signature Kummer maximality of $`W_2`$ and $`W_3`$, Galois closure thresholds and subfield intersections of $`\mathrm{Gal}(\mathcal{L}_{a,b}/B_{a,b})`$, and all unconditional Dirichlet–Chebotarev natural densities (`[D]`), while infinite-tail Euler products over $`\ell \ge 5, 7`$ remain conditional on GRH (`[H]`).
 
 ---
 
 ## Methodological Safeguards & Zero-Float Policy
 
 1. **Deterministic Verification Prior to Statistics (`0` Exceptions):** Every group-theoretic channel condition, Pell-fiber exponent law, and reciprocity lock is tested deterministically against exact multiplicative-order or recurrence detectors before any frequency comparison.
-2. **Zero Floating-Point Execution:** All modular arithmetic, Tonelli–Shanks square roots, $\mathbb{F}_{p^2}$ Frobenius evaluations, and binomial standard-error trackers (`isqrt` over `unsigned __int128`) run strictly in integer arithmetic.
+2. **Zero Floating-Point Execution:** All modular arithmetic, Tonelli–Shanks square roots, $`\mathbb{F}_{p^2}`$ Frobenius evaluations, and binomial standard-error trackers (`isqrt` over `unsigned __int128`) run strictly in integer arithmetic.
 3. **Strict Provenance Separation:** Exact algebraic proofs (`[P]`), unconditional Dirichlet–Chebotarev densities (`[D]`), infinite-tail GRH Euler products (`[H]`), and finite-cutoff empirical frequencies (`[M]`) are never conflated; lattice sums are never reported as measurements.
 
 ---
