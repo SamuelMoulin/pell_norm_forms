@@ -1,0 +1,19 @@
+X=200000000, ell=13: lambda=0.994080, nu=0.993627
+ canal E: n=2768905, echecs=16454, freq echec=0.005942, theorie=0.005920, ecart=+0.49 SE
+   homogeneite vs classe 2adic: 17 classes, chi2=15.1, ddl=16, p~0.52
+   homogeneite vs classe 3adic: 10 classes, chi2=4.4, ddl=9, p~0.89
+   homogeneite vs classe 5adic: 6 classes, chi2=4.4, ddl=5, p~0.49
+   homogeneite vs classe tau3: 2 classes, chi2=0.0, ddl=1, p~0.88
+ canal O: n=2768847, echecs=16369, freq echec=0.005912, theorie=0.005920, ecart=-0.17 SE
+   homogeneite vs classe 2adic: 17 classes, chi2=13.6, ddl=16, p~0.63
+   homogeneite vs classe 3adic: 10 classes, chi2=9.0, ddl=9, p~0.43
+   homogeneite vs classe 5adic: 6 classes, chi2=3.7, ddl=5, p~0.60
+   homogeneite vs classe tau5: 2 classes, chi2=0.3, ddl=1, p~0.61
+ canal J: n=1384226, echecs=8830, freq echec=0.006379, theorie=0.006373, ecart=+0.10 SE
+   homogeneite vs classe 2adic: 17 classes, chi2=15.3, ddl=16, p~0.50
+   homogeneite vs classe 3adic: 10 classes, chi2=4.4, ddl=9, p~0.88
+   homogeneite vs classe 5adic: 6 classes, chi2=5.7, ddl=5, p~0.33
+   E tau3=False: n(p=1 mod ell)=115439, echecs=8232, taux=0.07131
+   E tau3=True: n(p=1 mod ell)=115468, echecs=8222, taux=0.07121
+   O tau5=False: n(p=1 mod ell)=115340, echecs=8148, taux=0.07064
+   O tau5=True: n(p=1 mod ell)=115468, echecs=8221, taux=0.07120

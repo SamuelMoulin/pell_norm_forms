@@ -1,0 +1,14 @@
+PARI/GP version [2, 15, 4]
+k <= 60 with D_k (pseudo)prime: [2, 3, 5, 7, 27, 31, 39]
+
+k=2  digits(disc)=1  h=1  status=[P]  bnfcertify  published=-  5 ms
+k=3  digits(disc)=2  h=1  status=[P]  bnfcertify  published=1  0 ms
+k=5  digits(disc)=4  h=3  status=[P]  bnfcertify  published=3  1 ms
+k=7  digits(disc)=6  h=15  status=[P]  bnfcertify  published=15  1 ms
+k=27  digits(disc)=21  h=126267753  status=[ERH] quadclassunit (Bach)  published=126267753  26 ms
+k=31  digits(disc)=24  h=5445557965  status=[ERH] quadclassunit (Bach)  published=5445557965  36 ms
+k=39  digits(disc)=30  h=4428702729389  status=[ERH] quadclassunit (Bach)  published=4428702729389  428 ms
+
+# Not reached on a 4-core / 15 GB machine within 30 min each (29-30 Dec 2026):
+#   k=27: bnfinit done (h=126267753, 2.2 s) but bnfcertify unfinished -> stays [ERH]
+#   k=83: quadclassunit on the 64-digit discriminant unfinished -> h(D_83) unknown

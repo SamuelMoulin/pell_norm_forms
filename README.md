@@ -3,7 +3,7 @@
 [![OEIS](https://img.shields.io/badge/OEIS-A395408-blue)](https://oeis.org/A395408)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Arithmetic](https://img.shields.io/badge/Arithmetic-100%25%20Integer%20(Zero--Float)-critical)](#methodological-safeguards--zero-float-policy)
-[![Zenodo Monograph](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25163310-blue)](https://doi.org/10.5281/zenodo.25163310)
+[![Zenodo Monograph](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22778419-blue)](https://doi.org/10.5281/zenodo.22778419)
 [![CI](https://github.com/SamuelMoulin/pell_norm_forms/actions/workflows/ci.yml/badge.svg)](https://github.com/SamuelMoulin/pell_norm_forms/actions/workflows/ci.yml)
 
 This repository contains the computational sieves, deterministic algebraic audit scripts, Lean 4 formalizations, execution logs, and primality certificates supporting the research program on the Pell norm form sequence
@@ -24,34 +24,40 @@ We enforce strict epistemic status labels across the entire corpus: **`[P]`** al
 
 | Quantity / Structural Statement | Exact Closed Form / Value | Epistemic Status | Primary Reference |
 | :--- | :--- | :---: | :--- |
-| Certified prime values of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 (`OEIS A395408`, <i>k</i> ≤ 10,000) | <i>D</i><sub>2</sub> = 2 + 15 odd indices up to <i>k</i> = 3663 (2,804 digits) | **`[P]`** (APR-CL / ECPP) | Paper 01, Tech Note 01 |
+| Certified prime values of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 (`OEIS A395408`, <i>k</i> ≤ 10,000) | <i>D</i><sub>2</sub> = 2 + 15 odd indices up to <i>k</i> = 3663 (2,804 digits) | **`[P]`** (APR-CL / ECPP; Lean 4 primality proofs of <i>D</i><sub>3</sub>, <i>D</i><sub>5</sub>, <i>D</i><sub>7</sub> and, by Pratt certificates, <i>D</i><sub>27</sub>, <i>D</i><sub>31</sub>, <i>D</i><sub>39</sub>, <i>D</i><sub>83</sub>, <i>D</i><sub>139</sub>; completeness of the census not formalized) | Paper 01, Tech Note 01 |
 | Cyclotomic obstruction of generator 2 in ⟨2, ε, ξ, φ⟩ | 2 = (ζ<sub>8</sub> + ζ<sub>8</sub><sup>−1</sup>)<sup>2</sup>, 2ε<sup>2</sup> = (ζ<sub>16</sub> + ζ<sub>16</sub><sup>−1</sup>)<sup>4</sup> | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Prop. 5) |
 | Abelian-subfield signature & 2-maximality of <i>W</i><sub>2</sub> = ⟨ε, ξ, φ⟩ | [<i>E<sub>n</sub></i>(<i>W</i><sub>2</sub><sup>1/2<sup><i>n</i></sup></sup>) : <i>E<sub>n</sub></i>] = 2<sup>3<i>n</i></sup> via (8, 4) real signatures | **`[P]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 5, Thm. 1) |
 | Unconditional 2-adic channel densities & parity coupling | <i>f</i><sub>2</sub><sup>(<i>E</i>)</sup> = 19/28, <i>f</i><sub>2</sub><sup>(<i>O</i>)</sup> = 17/28, <i>J</i><sub>1</sub> = 1/20, <i>f</i><sub>2</sub><sup>(<i>E</i>∩<i>O</i>)</sup> = 21/40 | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Lem. 6, Thm. 2, Prop. 8); Paper 02 (v2.0, Thm. 2.3) |
-| Modulo-24 deterministic lock on {χ<sub>2</sub> = χ<sub>3</sub> = 1} | <i>p</i> ≡ −1 (mod 24) ⟺ <i>s</i> = 1 ⟺ <i>s</i><sub>3</sub> = 0 (0 / 28,457 exc.) | **`[P]+[D]`** | **Canonical:** Tech Note 02 (v4.0, Thm. 3); Paper 02 (v2.0, Thm. 2.1) |
+| Modulo-24 deterministic lock on {χ<sub>2</sub> = χ<sub>3</sub> = 1} | <i>p</i> ≡ −1 (mod 24) ⟺ <i>s</i> = 1 ⟺ <i>s</i><sub>3</sub> = 0 (0 / 28,457 exc.); <i>p</i> ∣ <i>D<sub>k</sub></i>, <i>k</i> odd ⟹ <i>p</i> ≡ ±1 (mod 24) | **`[P]+[D]`** (class lock in Lean 4) | **Canonical:** Tech Note 02 (v4.0, Thm. 3); Paper 02 (v2.0, Thm. 2.1) |
 | Linear disjointness of 2- and 3-adic Kummer towers | Gal(ℒ<sub><i>a</i>,<i>b</i></sub> / <i>B</i><sub><i>a</i>,<i>b</i></sub>) ≅ (ℤ/2<sup><i>a</i></sup>ℤ)<sup>3</sup> × ℤ/2ℤ × (ℤ/3<sup><i>b</i></sup>ℤ)<sup>3</sup> × ℤ/3ℤ | **`[P]+[D]`** (no GRH) | **Canonical:** Tech Note 02 (v4.0, Thms. 4–5) |
 | Exact cross-tower couplings, <i>S<sub>w</sub></i>, & 10<sup>11</sup> joint table | κ<sub><i>O</i></sub> = 424/391, κ<sub>∩</sub> = 178/159, <i>j</i><sub>3</sub> = 53/60, <i>j</i><sub>5</sub> = 47/52, <i>S<sub>w</sub></i> = (1463/1612) Λ<sub>7</sub> | **`[P]+[D]`** (× **`[H]`** tail) | **Canonical:** Tech Note 02 (v4.0, Cors. 1–2); Paper 02 (v2.0, §3, App. A) |
 | Generic joint factor (<i>ℓ</i> ≥ 7) & unified odd-<i>ℓ</i> correction | ν<sub><i>ℓ</i></sub> = 1 − <i>ℓ</i> / ((<i>ℓ</i> − 1)(<i>ℓ</i><sup>2</sup> + 1)), μ<sub><i>ℓ</i></sub> = 1 − <i>c<sub>ℓ</sub></i> <i>ℓ</i><sup>1−2<i>a</i></sup> / (<i>ℓ</i><sup>3</sup> − 1) | **`[P]`** formula / **`[H]`** tail | **Canonical:** Tech Note 02 (v4.0, Props. 1, 9); Paper 04 (v2.0, §5) |
-| GRH-conditional global divisor density δ<sub>2</sub> of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 | δ<sub>2</sub> = 0.223509 (at 2.5 × 10<sup>7</sup>: direct 0.223313, −0.59 SE; debiased 0.223477, −0.10 SE) | **`[P]+[D]`** × **`[H]`** (GRH) + **`[M]`** | Tech Note 02 (v4.0, §6) |
+| GRH-conditional global divisor density δ<sub>2</sub> of <i>D<sub>k</sub></i> = <i>P<sub>k</sub></i><sup>2</sup> − 2 | δ<sub>2</sub> = 0.223509 (at 2.5 × 10<sup>7</sup>: direct 0.223313, −0.59 SE; debiased 0.223477, −0.10 SE) | **`[P]+[D]`** × **`[H]`** (GRH, one-variable tail only; finite-level Euler factors `[P]`) + **`[M]`** | Tech Note 02 (v5.0, §6) |
 | Modulo-12 covering partition of <i>H<sub>k</sub></i><sup>2</sup> + 6 | {5, 7} partitions ℤ/12ℤ (3 overlaps <i>k</i> ≡ 2 (mod 4)) | **`[P]`** (finite identity in Lean 4) | Paper 03 (v2.0, Thm. 3.2) |
+| Odd-<i>ℓ</i> Kummer disjointness away from ramification (<i>ℓ</i> ≥ 7) | <i>k</i>(ζ<sub><i>ℓ</i><sup><i>n</i></sup></sub>, <i>W</i><sup>1/<i>ℓ</i><sup><i>n</i></sup></sup>) ∩ <i>N</i> = <i>k</i> for every Galois <i>N</i>/<i>k</i> unramified above <i>ℓ</i>; Λ<sub>5</sub>, Λ<sub>7</sub>, <i>N</i><sub>7</sub> truncated at any <i>Y</i> multiply unconditionally | **`[P]`** (+ **`[M]`** at <i>ℓ</i> = 7, 11, 13 up to 4 × 10<sup>8</sup>) | **Canonical:** Tech Note 02 (v5.0, Lem. 9, Cor. 3, Lem. 10) |
+| Strong divisibility of <i>P<sub>k</sub></i> & prime divisors of <i>D<sub>k</sub></i> | gcd(<i>P<sub>m</sub></i>, <i>P<sub>n</sub></i>) = <i>P</i><sub>gcd(<i>m</i>,<i>n</i>)</sub>; <i>p</i> ∣ <i>D<sub>k</sub></i> ⟹ <i>p</i> ∤ <i>P</i><sub><i>k</i>±1</sub> | **`[P]`** (Lean 4) | Paper 05 (v2.0, §open problems); `Paper05_StrongDivisibility.lean` |
 | Sophie Germain pairs (<i>D<sub>k</sub></i>, <i>E<sub>k</sub></i>) = (<i>P<sub>k</sub></i><sup>2</sup> − 2, <i>H<sub>k</sub></i><sup>2</sup> − 2) | Exactly 2 pairs (23, 47) (<i>k</i> = 3) and (28,559, 57,119) (<i>k</i> = 7) in <i>k</i> ≤ 10,000 | **`[P]+[M]`** (<i>k</i> ≤ 10,000) / Conjecture (BH) | Paper 03 (v2.0, §7) |
 
 ---
 
 ## Publications & Technical Notes (Zenodo DOIs)
 
-This corpus is maintained as a **versioned living research repository on Zenodo** (preprints and technical notes evolving through tracked versions rather than journal-submitted snapshots). To prevent cross-version drift, each theorem has a **single canonical owner** listed in the Key Results Registry above (and Table 1 of Paper 05 v2.0), and all inter-paper citations specify the exact Zenodo version (`v1.0`, `v2.0`, `v4.0`):
+This corpus is maintained as a **versioned living research repository on Zenodo** (preprints and technical notes evolving through tracked versions rather than journal-submitted snapshots). To prevent cross-version drift, each theorem has a **single canonical owner** listed in the Key Results Registry above (and Table 1 of Paper 05 v2.1). Inter-paper bibliographies cite the **concept DOI** of each record, which always resolves to its latest version; statement numbers cited as `(v2.0, Thm. …)` or `(v4.0, Thm. …)` are unchanged in the current versions (v2.1 and v5.0). The DOI of each specific version is listed for exact citation:
 
 ### Core Preprint Series & Monograph
-1. **Paper 01 (v1.0)** — *Norm Forms of Pell Numbers: The Sequence P<sub>k</sub><sup>2</sup> − 2* | [`10.5281/zenodo.20271558`](https://doi.org/10.5281/zenodo.20271558)
-2. **Paper 02 (v2.0)** — *Orbit Densities of the Pell Norm Form P<sub>k</sub><sup>2</sup> − 2: Unconditional Special-Prime Prefactors and 10<sup>11</sup> Sieve Validation* | [`10.5281/zenodo.25161586`](https://doi.org/10.5281/zenodo.25161586)
-3. **Paper 03 (v2.0)** — *Structural Arithmetic of the Pell Norm Forms: Dualities, Covering Systems, and Sophie Germain Finiteness* | [`10.5281/zenodo.25162374`](https://doi.org/10.5281/zenodo.25162374)
-4. **Paper 04 (v2.0)** — *Universal Generalization of Norm Forms over Real Quadratic Fields: Algebraic Factorization, Neighbor Splitting, and Cyclotomic Entanglement* | [`10.5281/zenodo.25162751`](https://doi.org/10.5281/zenodo.25162751)
-5. **Paper 05 (v2.0, Monograph)** — *Norm Forms of Second-Order Recurrences: A Unified Theory* | [`10.5281/zenodo.25163310`](https://doi.org/10.5281/zenodo.25163310)
+| # | Title | Current version | Concept DOI (all versions) | Previous version DOI |
+|---|---|---|---|---|
+| Paper 01 | *Norm Forms of Pell Numbers: The Sequence P<sub>k</sub><sup>2</sup> − 2* | v1.1 | [`10.5281/zenodo.20271557`](https://doi.org/10.5281/zenodo.20271557) | v1.0: [`10.5281/zenodo.20271558`](https://doi.org/10.5281/zenodo.20271558) |
+| Paper 02 | *Orbit Densities of the Pell Norm Form P<sub>k</sub><sup>2</sup> − 2: Unconditional Special-Prime Prefactors and 10<sup>11</sup> Sieve Validation* | v2.1 | [`10.5281/zenodo.22725255`](https://doi.org/10.5281/zenodo.22725255) | v2.0: [`10.5281/zenodo.25161586`](https://doi.org/10.5281/zenodo.25161586) |
+| Paper 03 | *Structural Arithmetic of the Pell Norm Forms: Dualities, Covering Systems, and Sophie Germain Finiteness* | v2.1 | [`10.5281/zenodo.22723441`](https://doi.org/10.5281/zenodo.22723441) | v2.0: [`10.5281/zenodo.25162374`](https://doi.org/10.5281/zenodo.25162374) |
+| Paper 04 | *Universal Generalization of Norm Forms over Real Quadratic Fields: Algebraic Factorization, Neighbor Splitting, and Cyclotomic Entanglement* | v2.1 | [`10.5281/zenodo.22725295`](https://doi.org/10.5281/zenodo.22725295) | v2.0: [`10.5281/zenodo.25162751`](https://doi.org/10.5281/zenodo.25162751) |
+| Paper 05 (Monograph) | *Norm Forms of Second-Order Recurrences: A Unified Theory* | v2.1 | [`10.5281/zenodo.22778419`](https://doi.org/10.5281/zenodo.22778419) | v2.0: [`10.5281/zenodo.25163310`](https://doi.org/10.5281/zenodo.25163310) |
 
 ### Companion Technical Notes
-1. **Tech Note 01 (v2.0)** — *A Computational Census of Prime Values of the Pell Norm Form P<sub>k</sub><sup>2</sup> − 2: NSW Reduction and Certified Primality to k = 10,000* (`OEIS A395408`) | [`10.5281/zenodo.25163545`](https://doi.org/10.5281/zenodo.25163545)
-2. **Tech Note 02 (v4.0)** — *Special-Prime Corrections to the Divisor Density: Unification at odd ℓ, 2-maximality at ℓ = 2, Kummer-tower disjointness, and GRH-conditional assembly of δ<sub>2</sub>* | [`10.5281/zenodo.25163737`](https://doi.org/10.5281/zenodo.25163737)
+| # | Title | Current version | Concept DOI (all versions) | Previous version DOI |
+|---|---|---|---|---|
+| Tech Note 01 | *A Computational Census of Prime Values of the Pell Norm Form P<sub>k</sub><sup>2</sup> − 2: NSW Reduction and Certified Primality to k = 10,000* (`OEIS A395408`) | v2.1 | [`10.5281/zenodo.22725175`](https://doi.org/10.5281/zenodo.22725175) | v2.0: [`10.5281/zenodo.25163545`](https://doi.org/10.5281/zenodo.25163545) |
+| Tech Note 02 | *Special-Prime Corrections to the Divisor Density: Unification at odd ℓ, 2-maximality at ℓ = 2, Kummer-tower disjointness, and GRH-conditional assembly of δ<sub>2</sub>* | v5.0 | [`10.5281/zenodo.22776795`](https://doi.org/10.5281/zenodo.22776795) | v4.0: [`10.5281/zenodo.25163737`](https://doi.org/10.5281/zenodo.25163737) |
 
 ---
 
@@ -71,7 +77,9 @@ pell_norm_forms/
 │   │   ├── audit_lot4_deterministe.c         # Pure 64/128-bit integer Sylow & witness audit (zero float, up to X = 2.5e7)
 │   │   ├── audit_lot4_symbolique.py          # Exact Z[l] factorization of nu_l, lattice sums, 10^24 fixed-point Euler tails
 │   │   ├── audit_lot3_galois_disjointness.py # Exact cyclotomic dependencies, (8,4)/(8,8) signatures & witness certificates
-│   │   └── audit_table2_10e11.py             # Closed-form Q[Lambda_7, N_7] predictions & verification for Table 2 (10^11; [H] odd-order parity)
+│   │   ├── audit_table2_10e11.py             # Closed-form Q[Lambda_7, N_7] predictions & verification for Table 2 (10^11; [H] odd-order parity)
+│   │   ├── check_disjointness_odd_ell.py     # [M] audit of odd-l disjointness (Tech Note 02 v5.0, §6.1; not in CI, ~1 min per run at 2e8)
+│   │   └── check_tau3_ell7.c                 # [M] channel E at l = 7 vs (3/p) on fresh data up to 2e10 (Tech Note 02 v5.0, §6.1; integer only, not in CI, ~5 min)
 │   ├── Paper_01/                             # Prime Values Census & Class Numbers
 │   │   ├── generateur_diviseurs.c
 │   │   ├── crible_nsw.c
@@ -79,6 +87,7 @@ pell_norm_forms/
 │   │   ├── generateur_certificats.gp
 │   │   ├── Deploy.sh
 │   │   ├── quadclassunit.py
+│   │   ├── certify_class_numbers.gp          # h(D_k) with per-value status: [P] bnfcertify / [ERH] Bach bound
 │   │   └── pell_lemma.c
 │   ├── Paper_02/                             # Orbit Densities & 10^11 Hardware Sieve
 │   │   ├── pell_orbits_v3.c                  # Segmented 10^11 joint-state OpenMP sieve
@@ -111,31 +120,41 @@ pell_norm_forms/
 │   │   ├── dynamique_orbites.py
 │   │   ├── exploration_systemes_couvrants.py
 │   │   └── pell_lemma.c
-│   └── Paper_05/                             # Monograph Standalone Odd-k NSW Variant
-│       ├── generateur_diviseurs.c
-│       ├── crible_nsw_omp.c
-│       ├── generateur_certificats.gp
-│       └── Deploy.sh
+│   ├── Paper_05/                             # Monograph Standalone Odd-k NSW Variant
+│   │   ├── generateur_diviseurs.c
+│   │   ├── crible_nsw_omp.c
+│   │   ├── generateur_certificats.gp
+│   │   └── Deploy.sh
+│   └── Lean_Pratt/
+│       ├── pratt_certificates.gp             # Recursive Pratt certificates (PARI/GP) re-checked by Lean (Paper01_PrattCertificates.lean)
+│       └── gen_pratt_lean.py                 # Regenerates Paper01_PrattCertificates.lean from the PARI/GP output (byte-identical)
 ├── lean/                                     # Formal Machine-Checked Proofs (Lean 4 v4.36.0)
 │   ├── lean-toolchain                        # Lean 4 toolchain pin (`leanprover/lean4:v4.36.0`)
 │   ├── lakefile.toml                         # Lake package & Mathlib v4.36.0 configuration
 │   ├── lake-manifest.json                    # Locked dependency manifest
-│   ├── PellNormForms.lean                    # Root module importing Core + Paper01..Paper05
+│   ├── PellNormForms.lean                    # Root module importing Core + all Paper modules
 │   └── PellNormForms/
 │       ├── Core.lean
 │       ├── Paper01_PellNormForms.lean
 │       ├── Paper02_SpecialPrimesMod24.lean
 │       ├── Paper03_StructuralArithmetic.lean
 │       ├── Paper04_UniversalGeneralization.lean
-│       └── Paper05_NSWReduction.lean
+│       ├── Paper05_NSWReduction.lean
+│       ├── Paper01_PrattCertificates.lean    # Kernel-checked Pratt primality certificates for D_27, D_31, D_39, D_83, D_139
+│       ├── Paper02_PrimeDivisorClasses.lean  # p | D_k ⟹ p ≡ ±1 (mod 8); odd k ⟹ ±1 (mod 24); even k ⟹ 1, 9, 31, 39 (mod 40)
+│       └── Paper05_StrongDivisibility.lean   # gcd(P_m, P_n) = P_gcd(m,n) and rank-of-apparition constraints on D_k
 ├── proof_and_logs/                           # Immutable Data, Certificates & Execution Logs (Read-Only)
+│   ├── Audit_V2_V4/
+│   │   ├── check_disjointness_odd_ell_*.log  # l = 7, 11, 13 at X = 2e8; l = 7 at X = 4e8
+│   │   └── check_tau3_ell7_X2e10.log         # channel E vs (3/p) at l = 7, cumulative counts up to X = 2e10
 │   ├── Paper_01/
 │   │   ├── Dk_composites_10k.txt             # Divisor extraction candidates list (`generateur_diviseurs.c`)
 │   │   ├── colab_stdout_k10000.log           # OpenMP NSW sieve execution log (`crible_nsw_omp.c`)
 │   │   ├── colab_stdout_k10000_seq.log       # Sequential NSW sieve baseline log (`crible_nsw.c`)
 │   │   ├── colab_stdout_certificates.log     # APR-CL & ECPP certification tracker (all 16 primes)
-│   │   ├── ECPP_Certificates.zip             # Complete 16-certificate PARI/GP archive (k = 2..3663; Git LFS + Zenodo)
+│   │   ├── ECPP_Certificates.zip             # Complete 16-certificate PARI/GP archive (k = 2..3663; Git LFS)
 │   │   ├── quadclassunit.log                 # Class number growth log for Q(sqrt(D_k))
+│   │   ├── certify_class_numbers.log         # h(D_k) status log ([P] unconditional for k <= 7, [ERH] beyond)
 │   │   └── stdout_pell_lemma.log             # Legendre cross-tabulation sanity check (`pell_lemma.c`)
 │   ├── Paper_02/
 │   │   ├── Details.txt                       # Manifest of 95,368 segments and paths up to 10^11
@@ -162,6 +181,13 @@ pell_norm_forms/
 ├── LICENSE
 └── README.md
 ```
+
+### Release `v2.1.0` (Paper 01 v1.1, Papers 02–05 v2.1, Tech Note 01 v2.1, Tech Note 02 v5.0)
+- **Lean 4:** three new modules (`Paper01_PrattCertificates.lean`, `Paper02_PrimeDivisorClasses.lean`, `Paper05_StrongDivisibility.lean`); existing modules unchanged; `lake-manifest.json` unchanged (same Mathlib pin).
+- **Class numbers:** `scripts/Paper_01/certify_class_numbers.gp` and its log give each <i>h</i>(<i>D<sub>k</sub></i>) with an explicit status (`[P]` via `bnfcertify` for <i>k</i> ≤ 7, `[ERH]` beyond).
+- **Odd-<i>ℓ</i> disjointness audit:** `scripts/Audit_V2_V4/check_disjointness_odd_ell.py` with logs in `proof_and_logs/Audit_V2_V4/`; `scripts/Audit_V2_V4/check_tau3_ell7.c` (integer only) extends the channel-<i>E</i> test against (3/<i>p</i>) at <i>ℓ</i> = 7 to fresh data up to 2·10<sup>10</sup> (log `check_tau3_ell7_X2e10.log`).
+- **Manuscripts:** all inter-paper bibliographies now cite concept DOIs (the v2.0/v4.0 texts cited September 2026 version records); data-availability links point to this release tag.
+- No file of `v2.0.1` was removed or renamed.
 
 ### Provenance & Archived Dataset Notes (`v2.0.1`)
 - **Reconstructed legacy scripts:** `scripts/Paper_02/crible_unifie_p1_p7.c` and `scripts/Paper_02/pell_orbits_v2.c` are reconstructed C/OpenMP sources intended to reproduce (not re-run at full `10^11` / `10^9` scale) the `P_` and `MAT_` result lines recorded in `colab_stdout_densities.log` (`10^11`) and `colab_stdout_matrix.log` (`10^9`; both archived logs begin with a `Commands:`/`Results:` header block, and `pell_orbits_v2.c` agrees identically with `pell_orbits_v3.c`, checked up to `10^7`). Likewise, `Pell_validation.py` (`scripts/Paper_02/` and `scripts/Paper_04/`) is a re-indented reconstruction of the unindented `Pell_validation.py` from the initial commit, fixing `TN = len(set(primes) - (A | B))` (`primes` is a `list` whereas `A | B` is a `set`) and adding `argparse` CLI bounds (`--d-max`, `--max-k`, `--max-p`) while preserving the original `sympy` import lines (requires **`sympy>=1.13`** for `kronecker_symbol`), three-predictor logic, and default parameters (`D_MIN = 2`, `D_MAX = 50000`, `MAX_K = 300`, `MAX_P = 100`).
@@ -234,6 +260,9 @@ mv Dk_ECPP_certificates.zip ../../proof_and_logs/Paper_01/ECPP_Certificates.zip
 
 # 4. Class Number Growth in Q(sqrt(D_k))
 python3 quadclassunit.py > ../../proof_and_logs/Paper_01/quadclassunit.log
+
+# Class numbers with explicit status: [P] (bnfcertify, unconditional) or [ERH] (Bach bound; PARI >= 2.13)
+gp -q certify_class_numbers.gp > ../../proof_and_logs/Paper_01/certify_class_numbers.log
 ```
 
 ### 2. Paper 02: Orbit Densities & `10^11` Segmented Hardware Sieve
@@ -359,7 +388,8 @@ gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror crible_nsw_omp.c -lgmp -o s
 chmod +x Deploy.sh
 ./Deploy.sh > scratch/ecpp_9certs.log && mv Dk_ECPP_certificates.zip scratch/ECPP_Certificates.zip
 
-# Formal machine-checked algebraic identities, modulo-12 covering partition & modulo-24 lock (Lean 4)
+# Formal machine-checked identities, modulo-12 covering, prime-divisor classes (mod 8/24/40),
+# strong divisibility of P_k & Pratt primality certificates (Lean 4)
 cd ../../lean/
 lake build
 ```
@@ -373,7 +403,10 @@ Each Lean 4 module is numbered after its canonical manuscript:
   - `Paper03_StructuralArithmetic.lean` (*Paper 03*): affine coupling <i>E<sub>k</sub></i> = 2<i>D<sub>k</sub></i> + (−1)<sup><i>k</i></sup> + 2, Cassini folding <i>E</i><sub>2<i>m</i>+2</sub> = <i>H</i><sub>2<i>m</i>+1</sub><i>H</i><sub>2<i>m</i>+3</sub>, BLS identity <i>E</i><sub>2<i>m</i>+1</sub> + 1 = 2<i>P</i><sub>2<i>m</i></sub><i>P</i><sub>2<i>m</i>+2</sub>, and modulo-12 covering partition 5 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6) ∨ 7 ∣ (<i>H<sub>k</sub></i><sup>2</sup> + 6).
   - `Paper04_UniversalGeneralization.lean` (*Paper 04*): universal determinant identity <i>y<sub>k</sub></i><sup>2</sup> − <i>d</i> = <i>y</i><sub><i>k</i>−1</sub><i>y</i><sub><i>k</i>+1</sub> − (<i>d</i> − <i>y</i><sub>1</sub><sup>2</sup> <i>N</i><sup><i>k</i>−1</sup>), ring congruence core (`IsSquare` in `ZMod p`) of the neighbor splitting criterion, and Fibonacci–Lucas coupling <i>L</i><sup>2</sup> − 2 = 5(<i>F</i><sup>2</sup> − 2) + 4.
   - `Paper05_NSWReduction.lean` (*Paper 05 & Tech Note 01*): NSW algebraic identity 2<i>D</i><sub>2<i>m</i>+1</sub> = <i>H</i><sub>2<i>m</i>+1</sub><sup>2</sup> − 3.
-- **Proven in the manuscripts (`TN02` v4.0, `P02` v2.0) and NOT formalized in Lean 4:** quadratic reciprocity (2/<i>p</i>) = (3/<i>p</i>) = 1 ⟹ <i>p</i> ≡ ±1 (mod 24), finite-group Sylow order characterizations of ε mod <i>p</i>, (8, 4) and (8, 4(<i>ℓ</i> − 1)) real-signature Kummer maximality of <i>W</i><sub>2</sub> and <i>W</i><sub>3</sub>, Galois closure thresholds and subfield intersections of Gal(ℒ<sub><i>a</i>,<i>b</i></sub> / <i>B</i><sub><i>a</i>,<i>b</i></sub>), and all unconditional Dirichlet–Chebotarev natural densities (`[D]`), while infinite-tail Euler products over <i>ℓ</i> ≥ 5, 7 remain conditional on GRH (`[H]`).
+  - `Paper02_PrimeDivisorClasses.lean` (*Paper 02 & Tech Note 02*, `v2.1.0`): every odd prime <i>p</i> ∣ <i>D<sub>k</sub></i> satisfies <i>p</i> ≡ ±1 (mod 8), hence 3, 5 ∤ <i>D<sub>k</sub></i>; neighbor criterion with explicit witness <i>H<sub>k</sub></i> (3 is a square mod <i>p</i> for odd <i>k</i>, 5 for even <i>k</i>); via quadratic reciprocity (Mathlib), **the modulo-24 lock <i>p</i> ≡ ±1 (mod 24) is derived from <i>p</i> ∣ <i>D<sub>k</sub></i> for odd <i>k</i>** (no congruence hypotheses), and <i>p</i> ≡ 1, 9, 31, 39 (mod 40) for even <i>k</i>; |<i>D<sub>k</sub></i>| prime ⟹ <i>k</i> ∈ {0, 2} or <i>k</i> odd; primality of <i>D</i><sub>3</sub>, <i>D</i><sub>5</sub>, <i>D</i><sub>7</sub>; equality of the two closed forms of ν<sub><i>ℓ</i></sub>.
+  - `Paper01_PrattCertificates.lean` (*Paper 01 & Tech Note 01*, `v2.1.0`): Lucas–Pratt criterion (from Mathlib's `lucas_primality`) and kernel-checked recursive Pratt certificates proving <i>D</i><sub>27</sub>, <i>D</i><sub>31</sub>, <i>D</i><sub>39</sub>, <i>D</i><sub>83</sub> (63 digits) and <i>D</i><sub>139</sub> (106 digits) prime, i.e. every prime value with <i>k</i> ≤ 200 found by the census (certificates generated by `scripts/Lean_Pratt/pratt_certificates.gp`). Lean proves the primality of these values; that no other <i>D<sub>k</sub></i> with <i>k</i> ≤ 200 is prime comes from the sieve and is not formalized.
+  - `Paper05_StrongDivisibility.lean` (*Paper 05*, `v2.1.0`): addition formula <i>P</i><sub><i>m</i>+<i>n</i>+1</sub> = <i>P</i><sub><i>m</i>+1</sub><i>P</i><sub><i>n</i>+1</sub> + <i>P<sub>m</sub></i><i>P<sub>n</sub></i>, strong divisibility gcd(<i>P<sub>m</sub></i>, <i>P<sub>n</sub></i>) = <i>P</i><sub>gcd(<i>m</i>,<i>n</i>)</sub> (Mathlib `Nat.IsStrongDvdSequence`), <i>D<sub>k</sub></i> = <i>P</i><sub><i>k</i>−1</sub><i>P</i><sub><i>k</i>+1</sub> − (2 + (−1)<sup><i>k</i></sup>), no prime divisor of <i>D<sub>k</sub></i> divides <i>P</i><sub><i>k</i>±1</sub> (so its rank of apparition in (<i>P<sub>n</sub></i>) divides neither <i>k</i> − 1 nor <i>k</i> + 1), and gcd(<i>D<sub>k</sub></i>, <i>P<sub>k</sub></i>) ∣ 2.
+- **Proven in the manuscripts (`TN02` v4.0–v5.0, `P02` v2.0–v2.1) and NOT formalized in Lean 4:** finite-group Sylow order characterizations of ε mod <i>p</i>, (8, 4) and (8, 4(<i>ℓ</i> − 1)) real-signature Kummer maximality of <i>W</i><sub>2</sub> and <i>W</i><sub>3</sub>, Galois closure thresholds and subfield intersections of Gal(ℒ<sub><i>a</i>,<i>b</i></sub> / <i>B</i><sub><i>a</i>,<i>b</i></sub>), the odd-<i>ℓ</i> Kummer disjointness lemma (`TN02` v5.0, Lem. 9), and all unconditional Dirichlet–Chebotarev natural densities (`[D]`), while infinite-tail Euler products over <i>ℓ</i> ≥ 5, 7 remain conditional on GRH (`[H]`; their truncations at any finite level are unconditional, `TN02` v5.0, Cor. 3).
 
 ---
 
@@ -395,10 +428,11 @@ If you use this codebase, the primality certificates, or the Kummer–Chebotarev
   title        = {Norm Forms of Second-Order Recurrences: A Unified Theory},
   year         = {2026},
   month        = dec,
-  version      = {2.0},
+  version      = {2.1},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25163310},
-  url          = {https://doi.org/10.5281/zenodo.25163310}
+  doi          = {10.5281/zenodo.22778419},
+  url          = {https://doi.org/10.5281/zenodo.22778419},
+  note         = {Concept DOI (all versions)}
 }
 
 @misc{moulin2026specialprime,
@@ -406,10 +440,11 @@ If you use this codebase, the primality certificates, or the Kummer–Chebotarev
   title        = {Special-Prime Corrections to the Divisor Density: Unification at odd $\ell$, $2$-maximality at $\ell=2$, Kummer-tower disjointness, and GRH-conditional assembly of $\delta_2$},
   year         = {2026},
   month        = dec,
-  version      = {4.0},
+  version      = {5.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25163737},
-  url          = {https://doi.org/10.5281/zenodo.25163737}
+  doi          = {10.5281/zenodo.22776795},
+  url          = {https://doi.org/10.5281/zenodo.22776795},
+  note         = {Concept DOI (all versions)}
 }
 ```
 

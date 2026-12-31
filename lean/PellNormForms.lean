@@ -4,3 +4,6 @@ import PellNormForms.Paper03_StructuralArithmetic
 import PellNormForms.Paper04_UniversalGeneralization
 import PellNormForms.Paper02_SpecialPrimesMod24
 import PellNormForms.Paper05_NSWReduction
+import PellNormForms.Paper02_PrimeDivisorClasses
+import PellNormForms.Paper01_PrattCertificates
+import PellNormForms.Paper05_StrongDivisibility
